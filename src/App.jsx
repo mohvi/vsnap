@@ -17,10 +17,10 @@ const UsersList = lazy(() => import('./components/UsersList'));
 const ModerationPanel = lazy(() => import('./components/ModerationPanel'));
 const WinnersConfirmation = lazy(() => import('./components/WinnersConfirmation'));
 const MockDataPanel = lazy(() => import('./components/MockDataPanel'));
-const PrivacyPolicy = lazy(() => import('./components/Privacypolicy'));
-const AccountDeletion = lazy(() => import('./components/Accountdeletion'));
-const RedirectToApp = lazy(() => import('./components/RedirectToApp'));
-const InviteLanding = lazy(() => import('./components/InviteLanding'));
+const PrivacyPolicy = lazy(() => import('./public/PrivacyPolicy'));
+const AccountDeletion = lazy(() => import('./public/AccountDeletion'));
+const SharePage = lazy(() => import('./public/SharePage'));
+const InvitePage = lazy(() => import('./public/InvitePage'));
 const SponsorsPage = lazy(() => import('./components/SponsorsPage'));
 const SponsorReport = lazy(() => import('./components/SponsorReport'));
 const UserDetailPage = lazy(() => import('./components/users/UserDetailPage'));
@@ -43,9 +43,9 @@ export default function App() {
           <Route path="/policy" element={<PrivacyPolicy />} />
           <Route path="/privacidade" element={<PrivacyPolicy />} />
           <Route path="/eliminar-conta" element={<AccountDeletion />} />
-          <Route path="/entry/:challengeId/:entryId" element={<RedirectToApp />} />
-          <Route path="/challenge/:challengeId" element={<RedirectToApp />} />
-          <Route path="/invite/:code" element={<InviteLanding />} />
+          <Route path="/entry/:challengeId/:entryId" element={<SharePage />} />
+          <Route path="/challenge/:challengeId" element={<SharePage />} />
+          <Route path="/invite/:code" element={<InvitePage />} />
 
           <Route element={<AuthRoot />}>
             <Route path="/login" element={<LoginPage />} />
