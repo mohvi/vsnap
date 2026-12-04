@@ -210,7 +210,7 @@ export default function MockDataPanel() {
           Apenas para testes / demo
         </span>
       </div>
-      <p className="text-gray-500 text-sm mb-6">
+      <p className="text-gray-400 text-sm mb-6">
         Cria posts com utilizadores fake para popular um desafio. Os utilizadores criados aqui têm{' '}
         <code className="text-brand-400 text-xs bg-white/5 px-1 rounded">isFake: true</code> para fácil limpeza
         (filtro &quot;Fake&quot; em Utilizadores).
@@ -230,11 +230,11 @@ export default function MockDataPanel() {
               <option key={c.id} value={c.id}>{c.title} ({c.totalParticipants || 0} participantes)</option>
             ))}
           </select>
-          <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
+          <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
         </div>
 
         {selectedChallengeObj && (
-          <div className="mt-3 flex items-center gap-x-4 gap-y-1 flex-wrap text-xs text-gray-500">
+          <div className="mt-3 flex items-center gap-x-4 gap-y-1 flex-wrap text-xs text-gray-400">
             <span>🏆 {selectedChallengeObj.prize}</span>
             <span>👥 {selectedChallengeObj.totalParticipants || 0} participantes</span>
             <span>🗳️ {selectedChallengeObj.totalVotes || 0} votos</span>
@@ -255,9 +255,9 @@ export default function MockDataPanel() {
           addFiles(e.dataTransfer.files);
         }}
       >
-        <Upload className="w-8 h-8 text-gray-500 mx-auto mb-3" />
+        <Upload className="w-8 h-8 text-gray-400 mx-auto mb-3" />
         <p className="text-white font-medium">Arrasta ficheiros ou toca para seleccionar</p>
-        <p className="text-gray-500 text-sm mt-1">Imagens e vídeos — múltiplos ficheiros suportados</p>
+        <p className="text-gray-400 text-sm mt-1">Imagens e vídeos — múltiplos ficheiros suportados</p>
         <input
           ref={fileInputRef}
           type="file"
@@ -280,7 +280,7 @@ export default function MockDataPanel() {
             <button
               onClick={clearAll}
               disabled={publishing}
-              className="text-xs text-gray-500 hover:text-red-400 flex items-center gap-1 transition-colors disabled:opacity-40"
+              className="text-xs text-gray-400 hover:text-red-400 flex items-center gap-1 transition-colors disabled:opacity-40"
             >
               <Trash2 className="w-3 h-3" /> Limpar tudo
             </button>
@@ -316,14 +316,14 @@ export default function MockDataPanel() {
                           {item.fakeUser.name.charAt(0)}
                         </div>
                         <span className="text-white text-sm font-medium truncate">{item.fakeUser.name}</span>
-                        <span className="text-gray-500 text-xs truncate">@{item.fakeUser.username}</span>
-                        <span className="text-gray-600 text-xs">· {item.fakeUser.city}</span>
+                        <span className="text-gray-400 text-xs truncate">@{item.fakeUser.username}</span>
+                        <span className="text-gray-400 text-xs">· {item.fakeUser.city}</span>
                         <button
                           onClick={() => regenerateUser(item.id)}
                           title="Gerar outro utilizador"
                           aria-label="Gerar outro utilizador"
                           disabled={locked}
-                          className="ml-auto p-1 text-gray-500 hover:text-brand-400 transition-colors disabled:opacity-30"
+                          className="ml-auto p-1 text-gray-400 hover:text-brand-400 transition-colors disabled:opacity-30"
                         >
                           <RefreshCw className="w-3.5 h-3.5" />
                         </button>
@@ -358,7 +358,7 @@ export default function MockDataPanel() {
                       <button
                         onClick={() => removeItem(item.id)}
                         aria-label="Remover ficheiro"
-                        className="p-1 text-gray-600 hover:text-red-400 transition-colors flex-shrink-0"
+                        className="p-1 text-gray-400 hover:text-red-400 transition-colors flex-shrink-0"
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -395,7 +395,7 @@ export default function MockDataPanel() {
             <div className="text-center py-4">
               <CheckCircle2 className="w-8 h-8 text-green-400 mx-auto mb-2" />
               <p className="text-green-400 font-semibold">Todos os posts foram publicados!</p>
-              <p className="text-gray-500 text-sm mt-1">
+              <p className="text-gray-400 text-sm mt-1">
                 {doneItems.length} entradas criadas em &quot;{selectedChallengeObj?.title}&quot;
               </p>
               <button

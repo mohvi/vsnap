@@ -21,12 +21,12 @@ export function Breadcrumbs() {
 
   return (
     <nav aria-label="Caminho" className="flex items-center gap-1.5 text-sm min-w-0">
-      <span className="text-gray-500 hidden sm:inline">Painel</span>
-      <ChevronRight className="w-3.5 h-3.5 text-gray-600 hidden sm:block flex-shrink-0" />
+      <span className="text-gray-400 hidden sm:inline">Painel</span>
+      <ChevronRight className="w-3.5 h-3.5 text-gray-400 hidden sm:block flex-shrink-0" />
       {detail ? (
         <>
           <Link to={item.path} className="text-gray-400 hover:text-white truncate">{item.label}</Link>
-          <ChevronRight className="w-3.5 h-3.5 text-gray-600 flex-shrink-0" />
+          <ChevronRight className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
           <span className="text-white font-medium truncate" aria-current="page">{detail}</span>
         </>
       ) : (
@@ -47,7 +47,7 @@ export function SearchButton({ onOpen, compact = false }) {
   return (
     <button
       onClick={onOpen}
-      className="flex items-center gap-2 w-64 max-w-full px-3 py-2 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 text-gray-500 text-sm transition-colors"
+      className="flex items-center gap-2 w-64 max-w-full px-3 py-2 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 text-gray-400 text-sm transition-colors"
     >
       <Search className="w-4 h-4" />
       <span className="flex-1 text-left">Pesquisar...</span>

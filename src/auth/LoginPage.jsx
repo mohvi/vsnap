@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { Sparkles, Mail, Lock, Loader2 } from 'lucide-react';
+import { Mail, Lock, Loader2 } from 'lucide-react';
 import { useAuth } from './AuthProvider';
 import { PageLoader } from '../components/ui/Spinner';
 
@@ -51,13 +51,9 @@ export default function LoginPage() {
 
       <div className="relative w-full max-w-sm">
         <div className="flex flex-col items-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-600 to-accent-600 flex items-center justify-center shadow-lg shadow-brand-600/25 mb-4">
-            <Sparkles className="w-7 h-7 text-white" />
-          </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">
-            Vota<span className="text-brand-400">Snap</span>
-          </h1>
-          <p className="text-gray-500 text-sm mt-1">Painel de administração</p>
+          <img src="/logo-mark.png" alt="" width="56" height="56" className="w-14 h-14 mb-4" />
+          <h1 className="text-2xl font-bold text-white tracking-tight">VotaSnap</h1>
+          <p className="text-gray-400 text-sm mt-1">Painel de administração</p>
         </div>
 
         <form onSubmit={handleSubmit} className="bg-ink-900 border border-white/10 rounded-2xl p-5 sm:p-6 space-y-4">
@@ -70,7 +66,7 @@ export default function LoginPage() {
           <label className="block">
             <span className="text-sm text-gray-400">Email</span>
             <div className="mt-1 flex items-center gap-2 bg-ink-800 border border-white/5 rounded-xl px-3 focus-within:border-brand-500">
-              <Mail className="w-4 h-4 text-gray-500" />
+              <Mail className="w-4 h-4 text-gray-400" />
               <input
                 type="email"
                 autoComplete="email"
@@ -85,7 +81,7 @@ export default function LoginPage() {
           <label className="block">
             <span className="text-sm text-gray-400">Palavra-passe</span>
             <div className="mt-1 flex items-center gap-2 bg-ink-800 border border-white/5 rounded-xl px-3 focus-within:border-brand-500">
-              <Lock className="w-4 h-4 text-gray-500" />
+              <Lock className="w-4 h-4 text-gray-400" />
               <input
                 type="password"
                 autoComplete="current-password"
@@ -106,7 +102,7 @@ export default function LoginPage() {
             Entrar
           </button>
 
-          <div className="flex items-center gap-3 text-gray-600 text-xs">
+          <div className="flex items-center gap-3 text-gray-400 text-xs">
             <span className="flex-1 h-px bg-white/10" /> ou <span className="flex-1 h-px bg-white/10" />
           </div>
 

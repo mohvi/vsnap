@@ -9,7 +9,7 @@ export default function Tabs({ tabs, value, onChange, className = '' }) {
           aria-selected={value === key}
           onClick={() => onChange(key)}
           className={`px-3 py-2 text-sm font-medium border-b-2 -mb-px whitespace-nowrap transition-colors ${
-            value === key ? 'border-brand-500 text-white' : 'border-transparent text-gray-500 hover:text-gray-300'
+            value === key ? 'border-brand-500 text-white' : 'border-transparent text-gray-400 hover:text-gray-300'
           }`}
         >
           {label}

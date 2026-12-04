@@ -26,7 +26,7 @@ function Label({ children, hint }) {
   return (
     <span className="flex items-baseline justify-between text-sm text-gray-300 mb-1.5">
       {children}
-      {hint && <span className="text-xs text-gray-500 tabular-nums">{hint}</span>}
+      {hint && <span className="text-xs text-gray-400 tabular-nums">{hint}</span>}
     </span>
   );
 }
@@ -141,7 +141,7 @@ export default function NotificationsPage() {
                     {!canReceivePush(selectedUser) && <span className="text-amber-400"> · sem notificações activas</span>}
                   </p>
                 ) : (
-                  <p className="text-gray-500">Abre o perfil do utilizador em <Link className="text-brand-400 hover:underline" to="/ul">Utilizadores</Link> e usa “Enviar notificação”.</p>
+                  <p className="text-gray-400">Abre o perfil do utilizador em <Link className="text-brand-400 hover:underline" to="/ul">Utilizadores</Link> e usa “Enviar notificação”.</p>
                 )}
               </div>
             )}
@@ -178,7 +178,7 @@ export default function NotificationsPage() {
                 <Send className="w-4 h-4" /> Enviar a {formatNumber(recipients.length)} utilizador(es)
               </button>
               {uids.length > recipients.length && (
-                <p className="text-xs text-gray-500">{formatNumber(uids.length - recipients.length)} do público não têm notificações activas.</p>
+                <p className="text-xs text-gray-400">{formatNumber(uids.length - recipients.length)} do público não têm notificações activas.</p>
               )}
             </div>
 
@@ -196,12 +196,12 @@ export default function NotificationsPage() {
           <div className="rounded-2xl bg-ink-800 border border-white/5 p-3 flex gap-3">
             <img src="/logo192.png" alt="" className="w-9 h-9 rounded-lg flex-shrink-0" />
             <div className="min-w-0">
-              <p className="text-[11px] text-gray-500">VotaSnap · agora</p>
+              <p className="text-[11px] text-gray-400">VotaSnap · agora</p>
               <p className="text-white text-sm font-semibold break-words">{form.title || 'Título da notificação'}</p>
               <p className="text-gray-300 text-sm break-words">{form.body || 'A mensagem aparece aqui.'}</p>
             </div>
           </div>
-          <ul className="text-xs text-gray-500 mt-4 space-y-1.5 list-disc pl-4">
+          <ul className="text-xs text-gray-400 mt-4 space-y-1.5 list-disc pl-4">
             <li>Usa com moderação: notificações a mais levam as pessoas a desactivá-las.</li>
             <li>Utilizadores banidos ou com eliminação pedida nunca recebem.</li>
             <li>Cada envio fica no Registo de acções.</li>

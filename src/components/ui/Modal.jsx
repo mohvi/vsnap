@@ -33,7 +33,7 @@ export default function Modal({ title, onClose, children, footer, size = 'sm' })
           <button
             onClick={onClose}
             aria-label="Fechar"
-            className="p-1 -m-1 rounded-lg text-gray-500 hover:text-white hover:bg-white/5"
+            className="p-1 -m-1 rounded-lg text-gray-400 hover:text-white hover:bg-white/5"
           >
             <X className="w-5 h-5" />
           </button>

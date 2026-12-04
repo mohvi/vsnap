@@ -55,7 +55,7 @@ export default function AuditLog() {
 
       <div className="flex flex-col sm:flex-row gap-3 mb-4">
         <label className="flex items-center gap-2 bg-ink-800 border border-white/5 rounded-xl px-3 flex-1 focus-within:border-brand-500">
-          <Search className="w-4 h-4 text-gray-500" />
+          <Search className="w-4 h-4 text-gray-400" />
           <span className="sr-only">Pesquisar</span>
           <input
             type="search"
@@ -89,9 +89,9 @@ export default function AuditLog() {
                   {' '}{meta.label.toLowerCase()}{' '}
                   {link ? <Link to={link} className="text-brand-400 hover:underline">{target}</Link> : <span className="text-white">{target}</span>}
                 </p>
-                {details && <p className="text-gray-500 text-xs mt-1 break-words">{details}</p>}
+                {details && <p className="text-gray-400 text-xs mt-1 break-words">{details}</p>}
               </div>
-              <span className="text-gray-500 text-xs whitespace-nowrap">{formatDateTime(e.at)}</span>
+              <span className="text-gray-400 text-xs whitespace-nowrap">{formatDateTime(e.at)}</span>
             </div>
           );
         })}

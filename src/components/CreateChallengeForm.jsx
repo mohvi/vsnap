@@ -112,7 +112,7 @@ function RegionPicker({ value, onChange }) {
     onChange(PROVINCES.map((p) => p.code).filter((c) => next.has(c)));
   };
   const chip = (active) => `px-3 py-1.5 rounded-full border text-xs sm:text-sm font-medium transition-colors ${
-    active ? 'border-brand-500 bg-white/5 text-white' : 'border-white/10 text-gray-500 hover:border-white/20'
+    active ? 'border-brand-500 bg-white/5 text-white' : 'border-white/10 text-gray-400 hover:border-white/20'
   }`;
   return (
     <fieldset className="space-y-2">
@@ -135,7 +135,7 @@ function RegionPicker({ value, onChange }) {
           </button>
         ))}
       </div>
-      <span className="block text-xs text-gray-500">
+      <span className="block text-xs text-gray-400">
         {value.length === 0
           ? 'Nacional: aparece e aceita participações de todo o país.'
           : `Regional: só aparece e só aceita participações de quem tem ${value.map(provinceName).join(', ')} no perfil. Qualquer pessoa pode votar pelo link partilhado.`}
@@ -159,7 +159,7 @@ function OptionGroup({ label, options, value, onChange, activeClass = () => 'bor
               aria-pressed={active}
               onClick={() => onChange(opt.value)}
               className={`p-2.5 sm:p-3 rounded-xl border-2 text-xs sm:text-sm font-medium transition-colors flex flex-col items-center justify-center gap-1 text-center leading-tight ${
-                active ? `${activeClass(opt)} bg-white/5 text-white` : 'border-white/10 text-gray-500 hover:border-white/20'
+                active ? `${activeClass(opt)} bg-white/5 text-white` : 'border-white/10 text-gray-400 hover:border-white/20'
               }`}
             >
               {Icon && <Icon className="w-4 h-4" />}
@@ -387,7 +387,7 @@ export default function CreateChallengeForm() {
                 </label>
               )}
 
-              <p className="text-xs text-gray-500 uppercase tracking-wide flex items-center gap-1">
+              <p className="text-xs text-gray-400 uppercase tracking-wide flex items-center gap-1">
                 <Handshake className="w-3 h-3" /> Acordo (interno, não aparece na app)
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -450,7 +450,7 @@ export default function CreateChallengeForm() {
               value={formData.allowedMediaType}
               onChange={(v) => handleChange('allowedMediaType', v)}
             />
-            <p className="text-xs text-gray-500 mt-2">
+            <p className="text-xs text-gray-400 mt-2">
               A app valida este campo antes de aceitar o upload do participante.
             </p>
           </div>
@@ -459,7 +459,7 @@ export default function CreateChallengeForm() {
             <span className="text-sm text-gray-400 flex items-center gap-1"><ImageIcon className="w-3 h-3" /> Banner do desafio (opcional)</span>
             {!bannerPreview ? (
               <label className="flex flex-col items-center justify-center gap-2 bg-ink-800 border border-dashed border-white/15 rounded-xl p-6 cursor-pointer hover:border-brand-500 transition-colors text-center">
-                <Upload className="w-6 h-6 text-gray-500" />
+                <Upload className="w-6 h-6 text-gray-400" />
                 <span className="text-sm text-gray-400">Escolher uma imagem (máx. 5MB)</span>
                 <input type="file" accept="image/*" className="sr-only" onChange={handleBannerSelect} />
               </label>
@@ -511,7 +511,7 @@ export default function CreateChallengeForm() {
             </legend>
             {formData.prizes.map((value, i) => (
               <div key={i} className="flex items-center gap-2">
-                <span className="w-10 text-sm text-gray-500 flex-shrink-0">{placeLabel(i + 1)}</span>
+                <span className="w-10 text-sm text-gray-400 flex-shrink-0">{placeLabel(i + 1)}</span>
                 <input
                   type={formData.prizeType === 'cash' ? 'number' : 'text'}
                   inputMode={formData.prizeType === 'cash' ? 'numeric' : undefined}
@@ -531,7 +531,7 @@ export default function CreateChallengeForm() {
                     type="button"
                     aria-label={`Remover prémio do ${placeLabel(i + 1)} lugar`}
                     onClick={() => handleChange('prizes', formData.prizes.filter((_, j) => j !== i))}
-                    className="p-2 rounded-lg text-gray-500 hover:text-white hover:bg-white/5"
+                    className="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -547,7 +547,7 @@ export default function CreateChallengeForm() {
                 + Prémio para o {placeLabel(formData.prizes.length + 1)} lugar
               </button>
             )}
-            <p className="text-xs text-gray-500">Cada pessoa recebe no máximo um prémio, mesmo com várias publicações.</p>
+            <p className="text-xs text-gray-400">Cada pessoa recebe no máximo um prémio, mesmo com várias publicações.</p>
           </fieldset>
 
           {formData.prizeType !== 'badge' && (
@@ -563,7 +563,7 @@ export default function CreateChallengeForm() {
                   onChange={(e) => handleChange('pickupInfo', e.target.value)}
                   maxLength={400}
                 />
-                <span className="block text-xs text-gray-500">Aparece no desafio na app e na notificação aos vencedores.</span>
+                <span className="block text-xs text-gray-400">Aparece no desafio na app e na notificação aos vencedores.</span>
               </label>
               {formData.type === 'sponsored' && (
                 <label className="block space-y-2">
@@ -577,7 +577,7 @@ export default function CreateChallengeForm() {
                     value={formData.prizeValue}
                     onChange={(e) => handleChange('prizeValue', e.target.value)}
                   />
-                  <span className="block text-xs text-gray-500">Soma ao investimento da marca no relatório PDF.</span>
+                  <span className="block text-xs text-gray-400">Soma ao investimento da marca no relatório PDF.</span>
                 </label>
               )}
             </div>
@@ -626,7 +626,7 @@ export default function CreateChallengeForm() {
                   value={formData.startsAtLocal}
                   onChange={(e) => handleChange('startsAtLocal', e.target.value)}
                 />
-                <span className="block text-xs text-gray-500">
+                <span className="block text-xs text-gray-400">
                   Até lá aparece na app em "Em breve", com o botão "Avisa-me". A duração conta a partir desta data.
                 </span>
               </label>
@@ -655,7 +655,7 @@ export default function CreateChallengeForm() {
           </div>
 
           <div className="p-4 bg-white/5 rounded-xl border border-white/10 space-y-1 text-sm text-gray-300 break-words">
-            <p className="text-xs text-gray-500 uppercase tracking-wide mb-2">Resumo</p>
+            <p className="text-xs text-gray-400 uppercase tracking-wide mb-2">Resumo</p>
             <p><span className="text-white font-medium">{formData.title || 'Sem título'}</span> — {typeLabel}</p>
             <p>
               Prémio: <span className="text-yellow-400 font-medium">
@@ -687,7 +687,7 @@ export default function CreateChallengeForm() {
               value={notifyMode}
               onChange={setNotifyMode}
             />
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-gray-400">
               {notifyMode === 'none'
                 ? 'Ninguém é avisado.'
                 : `${audiencePreview} utilizadores vão ser avisados${effectiveMinAge ? ` (só quem declarou ${effectiveMinAge}+ anos)` : ''}${formData.provinces.length ? `, só em ${formData.provinces.map(provinceName).join(', ')}` : ''}${notifyMode === 'interested' ? ', só os que marcaram esta categoria nos interesses' : ''}.`}

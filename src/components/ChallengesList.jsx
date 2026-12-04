@@ -131,7 +131,7 @@ export default function ChallengesList() {
 
       <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mb-6">
         <label className="flex items-center gap-2 bg-ink-800 border border-white/5 rounded-xl px-3 sm:flex-1 sm:min-w-[240px] focus-within:border-brand-500">
-          <Search className="w-4 h-4 text-gray-500" />
+          <Search className="w-4 h-4 text-gray-400" />
           <span className="sr-only">Pesquisar</span>
           <input
             type="search"
@@ -159,7 +159,7 @@ export default function ChallengesList() {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="text-center py-20 text-gray-500">Nenhum desafio encontrado</div>
+        <div className="text-center py-20 text-gray-400">Nenhum desafio encontrado</div>
       ) : (
         <div className="space-y-3">
           {filtered.map((challenge) => {
@@ -221,7 +221,7 @@ export default function ChallengesList() {
                       </div>
 
                       <h2 className="text-white font-semibold text-base sm:text-lg mb-1 break-words">{challenge.title}</h2>
-                      <p className="text-gray-500 text-sm line-clamp-2 sm:line-clamp-1 mb-3">{challenge.description}</p>
+                      <p className="text-gray-400 text-sm line-clamp-2 sm:line-clamp-1 mb-3">{challenge.description}</p>
 
                       <div className="flex items-center gap-x-5 gap-y-2 text-sm text-gray-400 flex-wrap">
                         <span className="flex items-center gap-1.5"><Trophy className="w-3.5 h-3.5 text-yellow-500" />{challenge.prize}</span>
@@ -288,7 +288,7 @@ export default function ChallengesList() {
                         ['Votos nas últimas 24h', analytics.votesLast24h, true],
                       ].map(([label, value, zap]) => (
                         <div key={label} className="bg-white/5 rounded-xl p-3">
-                          <p className="text-gray-500 text-xs flex items-center gap-1">
+                          <p className="text-gray-400 text-xs flex items-center gap-1">
                             {zap && <Zap className="w-3 h-3 text-yellow-400" />}{label}
                           </p>
                           <p className="text-white text-lg font-bold">{value}</p>
@@ -304,12 +304,12 @@ export default function ChallengesList() {
 
                     <p className="text-gray-400 text-xs font-semibold uppercase tracking-wide mb-2">Ranking de entradas</p>
                     {analytics.leaderboard.length === 0 ? (
-                      <p className="text-gray-600 text-sm">Ainda sem entradas.</p>
+                      <p className="text-gray-400 text-sm">Ainda sem entradas.</p>
                     ) : (
                       <div className="space-y-2">
                         {analytics.leaderboard.map((entry, i) => (
                           <div key={entry.id} className="flex items-center gap-3 bg-white/5 rounded-lg p-2.5">
-                            <span className={`text-xs font-bold w-5 text-center ${i === 0 ? 'text-yellow-400' : 'text-gray-500'}`}>#{i + 1}</span>
+                            <span className={`text-xs font-bold w-5 text-center ${i === 0 ? 'text-yellow-400' : 'text-gray-400'}`}>#{i + 1}</span>
                             <span className="flex-1 text-sm text-gray-300 truncate">{entry.caption || entry.id}</span>
                             <span className="text-xs text-brand-400 font-medium flex items-center gap-1"><Vote className="w-3 h-3" /> {entry.votes || 0}</span>
                           </div>

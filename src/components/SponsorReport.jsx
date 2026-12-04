@@ -59,14 +59,14 @@ export default function SponsorReport() {
         <SponsorLogo sponsor={sponsor} size="w-14 h-14" />
         <div className="min-w-0">
           <h1 className="text-xl sm:text-2xl font-bold text-white break-words">{sponsor.name}</h1>
-          <p className="text-gray-500 text-sm">
+          <p className="text-gray-400 text-sm">
             {summary.challengesCount} desafio(s) · {formatNumber(summary.participants)} participantes · {formatNumber(summary.votes)} votos
           </p>
         </div>
       </div>
 
       {sponsorChallenges.length === 0 ? (
-        <div className="text-center py-16 text-gray-500">
+        <div className="text-center py-16 text-gray-400">
           Esta marca ainda não tem desafios. <Link to="/cc" className="text-brand-400">Criar desafio patrocinado</Link>
         </div>
       ) : (
@@ -81,7 +81,7 @@ export default function SponsorReport() {
                 }`}
               >
                 <span className="block font-medium truncate max-w-[220px]">{c.title}</span>
-                <span className="block text-[11px] text-gray-500">{STATUS_LABELS[c.status] || c.status} · {formatDate(c.createdAt)}</span>
+                <span className="block text-[11px] text-gray-400">{STATUS_LABELS[c.status] || c.status} · {formatDate(c.createdAt)}</span>
               </button>
             ))}
           </div>
@@ -112,7 +112,7 @@ function ChallengeReport({ challenge, report, deal }) {
           <h2 className="text-white text-lg font-semibold flex items-center gap-2 break-words">
             <BarChart3 className="w-5 h-5 text-brand-400 flex-shrink-0" /> {challenge.title}
           </h2>
-          <p className="text-gray-500 text-sm">
+          <p className="text-gray-400 text-sm">
             {formatDate(challenge.createdAt)} – {formatDate(challenge.endsAt)} · Prémio: <span className="text-yellow-400">{challenge.prize}</span>
           </p>
         </div>
@@ -134,7 +134,7 @@ function ChallengeReport({ challenge, report, deal }) {
           ['Dia com mais votos', report.peakDay ? `${report.peakDay.count} (${report.peakDay.day.slice(5)})` : '—', TrendingUp],
         ].map(([label, value, Icon]) => (
           <div key={label} className="bg-ink-900 border border-white/10 rounded-2xl p-4">
-            <p className="text-gray-500 text-xs flex items-center gap-1"><Icon className="w-3 h-3" />{label}</p>
+            <p className="text-gray-400 text-xs flex items-center gap-1"><Icon className="w-3 h-3" />{label}</p>
             <p className="text-white text-xl font-bold mt-1">{value}</p>
           </div>
         ))}
@@ -150,7 +150,7 @@ function ChallengeReport({ challenge, report, deal }) {
               </div>
             ))}
           </div>
-          <div className="flex justify-between text-[10px] text-gray-500 mt-1">
+          <div className="flex justify-between text-[10px] text-gray-400 mt-1">
             <span>{report.votesByDay[0].day}</span>
             <span>{report.votesByDay[report.votesByDay.length - 1].day}</span>
           </div>
@@ -173,7 +173,7 @@ function ChallengeReport({ challenge, report, deal }) {
           <Trophy className="w-3 h-3" /> Publicações mais votadas
         </p>
         {report.topEntries.length === 0 ? (
-          <p className="text-gray-600 text-sm">Ainda sem publicações.</p>
+          <p className="text-gray-400 text-sm">Ainda sem publicações.</p>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             {report.topEntries.map((e) => (
@@ -186,7 +186,7 @@ function ChallengeReport({ challenge, report, deal }) {
               >
                 <div className="relative aspect-square bg-black">
                   {e.mediaType === 'video' ? (
-                    <div className="w-full h-full flex items-center justify-center text-gray-500"><Video className="w-8 h-8" /></div>
+                    <div className="w-full h-full flex items-center justify-center text-gray-400"><Video className="w-8 h-8" /></div>
                   ) : e.mediaUrl ? (
                     <img src={e.mediaUrl} alt={e.caption} loading="lazy" className="w-full h-full object-cover" />
                   ) : null}
@@ -277,7 +277,7 @@ function DealPanel({ challengeId, deal }) {
         </div>
         <p className="text-sm text-gray-400">
           {PRIZE_PROVIDERS[deal?.prizeProvider] || 'Entrega do prémio não definida'}
-          {deal?.prizeNotes && <span className="block text-xs text-gray-500 mt-1 break-words">{deal.prizeNotes}</span>}
+          {deal?.prizeNotes && <span className="block text-xs text-gray-400 mt-1 break-words">{deal.prizeNotes}</span>}
         </p>
       </div>
     </div>

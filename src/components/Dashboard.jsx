@@ -40,7 +40,7 @@ const dayLabel = (key) => {
 const toBars = (series) => series.map((p) => ({ key: p.day, label: dayLabel(p.day), value: p.count }));
 
 function Change({ value }) {
-  if (value == null) return <span className="text-gray-500">sem comparação</span>;
+  if (value == null) return <span className="text-gray-400">sem comparação</span>;
   const up = value >= 0;
   const Icon = up ? TrendingUp : TrendingDown;
   return (
@@ -63,7 +63,7 @@ function AlertCard({ to, tone, icon: Icon, title, subtitle }) {
         <p className="text-white text-sm font-medium">{title}</p>
         <p className="text-gray-400 text-xs">{subtitle}</p>
       </div>
-      <ChevronRight className="w-4 h-4 text-gray-500 self-center" />
+      <ChevronRight className="w-4 h-4 text-gray-400 self-center" />
     </Link>
   );
 }
@@ -103,14 +103,14 @@ function ChartCard({ title, total, change, children }) {
 }
 
 function RankList({ items, empty }) {
-  if (items.length === 0) return <p className="text-gray-500 text-sm py-4 text-center">{empty}</p>;
+  if (items.length === 0) return <p className="text-gray-400 text-sm py-4 text-center">{empty}</p>;
   const max = Math.max(...items.map((i) => i.value), 1);
   return (
     <ol className="space-y-3">
       {items.map((item, i) => (
         <li key={item.key}>
           <div className="flex items-center justify-between gap-3 text-sm mb-1">
-            <span className="text-gray-300 truncate"><span className="text-gray-500 mr-2 tabular-nums">{i + 1}.</span>{item.label}</span>
+            <span className="text-gray-300 truncate"><span className="text-gray-400 mr-2 tabular-nums">{i + 1}.</span>{item.label}</span>
             <span className="text-white font-medium tabular-nums flex-shrink-0">{formatNumber(item.value)}</span>
           </div>
           <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
@@ -209,7 +209,7 @@ export default function Dashboard() {
             <div>
               <p className="text-gray-400 text-sm">Retenção a 7 dias</p>
               <p className="text-white text-3xl font-bold mt-1 tabular-nums">{growth.retention7 == null ? '—' : `${growth.retention7}%`}</p>
-              <p className="text-gray-500 text-xs mt-1">
+              <p className="text-gray-400 text-xs mt-1">
                 {growth.retentionCohort
                   ? `De ${formatNumber(growth.retentionCohort)} registados há 7+ dias, voltaram depois da primeira semana`
                   : 'Ainda sem registos com 7 dias neste período'}
@@ -218,14 +218,14 @@ export default function Dashboard() {
             <div>
               <p className="text-gray-400 text-sm">Utilizadores que publicam</p>
               <p className="text-white text-3xl font-bold mt-1 tabular-nums">{growth.postingRate}%</p>
-              <p className="text-gray-500 text-xs mt-1">Têm pelo menos uma publicação</p>
+              <p className="text-gray-400 text-xs mt-1">Têm pelo menos uma publicação</p>
             </div>
             <div>
               <p className="text-gray-400 text-sm">Votos por publicação</p>
               <p className="text-white text-3xl font-bold mt-1 tabular-nums">
                 {growth.totals.entries.current ? (growth.totals.votes.current / growth.totals.entries.current).toFixed(1) : '—'}
               </p>
-              <p className="text-gray-500 text-xs mt-1">Nos últimos {period} dias</p>
+              <p className="text-gray-400 text-xs mt-1">Nos últimos {period} dias</p>
             </div>
           </div>
         </Card>
@@ -267,7 +267,7 @@ export default function Dashboard() {
           />
         </Card>
         <Card title="Actividade recente" icon={Activity} actions={<span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full font-medium">Ao vivo</span>}>
-          {metrics.recentActivity.length === 0 ? <p className="text-gray-500 text-sm text-center py-6">Sem actividade ainda.</p> : (
+          {metrics.recentActivity.length === 0 ? <p className="text-gray-400 text-sm text-center py-6">Sem actividade ainda.</p> : (
             <ul className="space-y-2">
               {metrics.recentActivity.map((item, i) => (
                 <li key={`${item.type}-${item.timestamp}-${i}`} className="flex items-center gap-3">
@@ -278,7 +278,7 @@ export default function Dashboard() {
                     <span className="font-medium">@{item.username}</span>
                     <span className="text-gray-400"> {item.action}</span>
                   </p>
-                  <span className="text-gray-500 text-xs flex-shrink-0">{timeAgo(item.timestamp)}</span>
+                  <span className="text-gray-400 text-xs flex-shrink-0">{timeAgo(item.timestamp)}</span>
                 </li>
               ))}
             </ul>

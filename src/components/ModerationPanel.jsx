@@ -29,7 +29,7 @@ const MEDIA_ICONS = {
   video: <Video className="w-6 h-6 text-brand-400" />,
   audio: <Music className="w-6 h-6 text-green-400" />,
   image: <ImageIcon className="w-6 h-6 text-blue-400" />,
-  unknown: <File className="w-6 h-6 text-gray-500" />,
+  unknown: <File className="w-6 h-6 text-gray-400" />,
 };
 
 function Thumbnail({ url, mediaType, onPlay }) {
@@ -103,8 +103,8 @@ export default function ModerationPanel() {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="text-center py-20 text-gray-500">
-          <CheckCircle2 className="w-12 h-12 mx-auto mb-3 text-gray-600" />
+        <div className="text-center py-20 text-gray-400">
+          <CheckCircle2 className="w-12 h-12 mx-auto mb-3 text-gray-400" />
           Nenhuma denúncia {filterStatus === 'pending' ? 'pendente' : 'encontrada'}
         </div>
       ) : (
@@ -138,13 +138,13 @@ export default function ModerationPanel() {
                       </div>
 
                       <p className="text-white text-sm font-medium mb-1 flex items-center gap-1.5">
-                        <User className="w-3.5 h-3.5 text-gray-500 flex-shrink-0" />
+                        <User className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
                         <span className="truncate">{report.reportedUserName || 'Utilizador'}</span>
                       </p>
 
                       {report.caption && <p className="text-gray-400 text-sm mb-2 line-clamp-2 break-words">&quot;{report.caption}&quot;</p>}
 
-                      <p className="text-gray-500 text-xs flex items-center gap-1.5">
+                      <p className="text-gray-400 text-xs flex items-center gap-1.5">
                         <Clock className="w-3 h-3" />
                         Denunciado em {formatDateTime(report.createdAt)}
                       </p>

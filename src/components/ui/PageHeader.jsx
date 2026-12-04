@@ -6,7 +6,7 @@ export default function PageHeader({ icon: Icon, iconClass = 'text-brand-400', t
           {Icon && <Icon className={`w-6 h-6 flex-shrink-0 ${iconClass}`} />}
           {title}
         </h1>
-        {subtitle && <p className="text-gray-500 text-sm mt-1">{subtitle}</p>}
+        {subtitle && <p className="text-gray-400 text-sm mt-1">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
     </div>

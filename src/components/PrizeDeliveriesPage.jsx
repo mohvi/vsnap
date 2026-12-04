@@ -205,8 +205,8 @@ export default function PrizeDeliveriesPage() {
       </div>
 
       {groups.length === 0 ? (
-        <div className="text-center py-20 text-gray-500">
-          <CheckCircle2 className="w-12 h-12 mx-auto mb-3 text-gray-600" />
+        <div className="text-center py-20 text-gray-400">
+          <CheckCircle2 className="w-12 h-12 mx-auto mb-3 text-gray-400" />
           {filter === 'pending' ? 'Nenhum prémio por entregar' : 'Nada para mostrar'}
         </div>
       ) : (
@@ -239,7 +239,7 @@ export default function PrizeDeliveriesPage() {
                           <Avatar user={user} size="w-9 h-9" textSize="text-xs" />
                           <div className="min-w-0">
                             <Link to={`/ul/${d.uid}`} className="text-white text-sm font-medium hover:underline truncate block">
-                              {user.name || 'Utilizador'} <span className="text-gray-500">@{user.username || '—'}</span>
+                              {user.name || 'Utilizador'} <span className="text-gray-400">@{user.username || '—'}</span>
                             </Link>
                             <p className="text-xs text-gray-400 flex flex-wrap items-center gap-x-3 gap-y-0.5">
                               <span className="text-yellow-300">{d.prize}</span>
@@ -250,7 +250,7 @@ export default function PrizeDeliveriesPage() {
                               </span>
                             </p>
                             {d.history?.length > 0 && (
-                              <p className="text-[11px] text-gray-500 mt-0.5">
+                              <p className="text-[11px] text-gray-400 mt-0.5">
                                 Antes: {d.history.map((h) => `@${users[h.uid]?.username || h.uid} (${h.reason})`).join(', ')}
                               </p>
                             )}

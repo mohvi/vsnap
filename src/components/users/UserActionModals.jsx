@@ -69,7 +69,7 @@ export function BanModal({ users, onClose }) {
         />
       </label>
       {duration !== 'permanent' && (
-        <p className="text-gray-500 text-xs mt-2">
+        <p className="text-gray-400 text-xs mt-2">
           Quando o prazo terminar, o painel avisa para levantares o banimento: a app só reconhece contas banidas ou não.
         </p>
       )}
@@ -158,7 +158,7 @@ export function SnapsModal({ user, onClose }) {
         />
       </label>
       {amount !== '' && Number.isInteger(value) && value !== 0 && (
-        <p className={`text-xs mb-4 ${current + value < 0 ? 'text-red-400' : 'text-gray-500'}`}>
+        <p className={`text-xs mb-4 ${current + value < 0 ? 'text-red-400' : 'text-gray-400'}`}>
           {current + value < 0 ? 'O saldo não pode ficar negativo.' : `Novo saldo: ${formatNumber(current + value)} Snaps`}
         </p>
       )}

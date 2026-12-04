@@ -85,7 +85,7 @@ export default function InviteCampaignsPage() {
                 {expired ? <Badge tone="amber">Prazo terminado</Badge> : <Badge tone="green" icon={PlayCircle}>A decorrer</Badge>}
               </div>
               <p className="text-gray-400 text-sm mt-1 flex items-center gap-1.5"><Gift className="w-4 h-4" />{current.prize}</p>
-              <p className="text-gray-500 text-xs mt-1">
+              <p className="text-gray-400 text-xs mt-1">
                 {formatDate(current.startsAt)} → {formatDate(current.endsAt)} · meta {current.goal} · mínimo {current.minimum}
               </p>
             </div>
@@ -114,7 +114,7 @@ export default function InviteCampaignsPage() {
               {Object.entries(vias).map(([key, n]) => (
                 <div key={key} className="bg-white/5 rounded-xl p-3">
                   <p className="text-white text-lg font-bold tabular-nums">{formatNumber(n)}</p>
-                  <p className="text-gray-500 text-xs">{VIA_LABELS[key]}</p>
+                  <p className="text-gray-400 text-xs">{VIA_LABELS[key]}</p>
                 </div>
               ))}
             </div>
@@ -132,17 +132,17 @@ export default function InviteCampaignsPage() {
                         onClick={() => setExpanded(open ? null : row.uid)}
                         className="w-full flex items-center gap-3 px-4 sm:px-5 py-3 text-left hover:bg-white/[0.02]"
                       >
-                        <span className="w-6 text-right text-gray-500 text-sm tabular-nums">{i + 1}</span>
+                        <span className="w-6 text-right text-gray-400 text-sm tabular-nums">{i + 1}</span>
                         <Avatar user={user} />
                         <span className="flex-1 min-w-0">
                           <span className="text-white text-sm font-medium truncate block">{userLabel(users, row.uid)}</span>
-                          <span className="text-gray-500 text-xs">
+                          <span className="text-gray-400 text-xs">
                             {row.goalReachedAt ? `Meta atingida a ${formatDateTime(row.goalReachedAt)}` : `Último convite ${formatDateTime(row.lastAt)}`}
                           </span>
                         </span>
                         {row.goalReachedAt && <Badge tone="green" icon={CheckCircle2}>Meta</Badge>}
                         <span className="text-white font-bold tabular-nums w-10 text-right">{row.count}</span>
-                        {open ? <ChevronUp className="w-4 h-4 text-gray-500" /> : <ChevronDown className="w-4 h-4 text-gray-500" />}
+                        {open ? <ChevronUp className="w-4 h-4 text-gray-400" /> : <ChevronDown className="w-4 h-4 text-gray-400" />}
                       </button>
                       {open && (
                         <div className="px-4 sm:px-5 pb-4">
@@ -156,12 +156,12 @@ export default function InviteCampaignsPage() {
                                   {userLabel(users, inv.inviteeUid)}
                                 </Link>
                                 <Badge tone="gray">{VIA_LABELS[inv.via] || inv.via}</Badge>
-                                <span className="text-gray-500 text-xs whitespace-nowrap">{formatDateTime(inv.at)}</span>
+                                <span className="text-gray-400 text-xs whitespace-nowrap">{formatDateTime(inv.at)}</span>
                                 <button
                                   onClick={() => setVoidTarget({ inviteeUid: inv.inviteeUid, inviterUid: row.uid })}
                                   aria-label="Anular convite"
                                   title="Anular convite"
-                                  className="p-1.5 rounded-lg text-gray-500 hover:text-red-400 hover:bg-white/5"
+                                  className="p-1.5 rounded-lg text-gray-400 hover:text-red-400 hover:bg-white/5"
                                 >
                                   <Ban className="w-3.5 h-3.5" />
                                 </button>
@@ -185,7 +185,7 @@ export default function InviteCampaignsPage() {
             {history.map((c) => (
               <li key={c.id} className="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 text-sm">
                 <span className="text-white font-medium flex-1">{c.title}</span>
-                <span className="text-gray-500">{formatDate(c.startsAt)} → {formatDate(c.endedAt || c.endsAt)}</span>
+                <span className="text-gray-400">{formatDate(c.startsAt)} → {formatDate(c.endedAt || c.endsAt)}</span>
                 <span className="text-gray-300">
                   {c.winnerUid ? <>Vencedor: <Link className="text-brand-400 hover:underline" to={`/ul/${c.winnerUid}`}>{userLabel(users, c.winnerUid)}</Link></> : 'Sem vencedor'}
                 </span>

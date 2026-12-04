@@ -69,7 +69,7 @@ export default function SponsorsPage() {
       />
 
       <label className="flex items-center gap-2 bg-ink-800 border border-white/5 rounded-xl px-3 mb-6 focus-within:border-brand-500">
-        <Search className="w-4 h-4 text-gray-500" />
+        <Search className="w-4 h-4 text-gray-400" />
         <span className="sr-only">Pesquisar marcas</span>
         <input
           type="search"
@@ -81,7 +81,7 @@ export default function SponsorsPage() {
       </label>
 
       {list.length === 0 ? (
-        <div className="text-center py-20 text-gray-500">
+        <div className="text-center py-20 text-gray-400">
           {search ? 'Nenhuma marca encontrada' : 'Ainda não há marcas. Cria a primeira para lançar um desafio patrocinado.'}
         </div>
       ) : (
@@ -102,7 +102,7 @@ export default function SponsorsPage() {
                       <h2 className="text-white font-semibold break-words">{sponsor.name}</h2>
                       {inactive && <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-gray-400">Inactiva</span>}
                     </div>
-                    <div className="mt-1 space-y-0.5 text-xs text-gray-500">
+                    <div className="mt-1 space-y-0.5 text-xs text-gray-400">
                       {sponsor.website && (
                         <a href={sponsor.website} target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:text-gray-300 truncate">
                           <Globe className="w-3 h-3 flex-shrink-0" />{sponsor.website}
@@ -122,7 +122,7 @@ export default function SponsorsPage() {
                     ['Votos', formatNumber(summary.votes)],
                   ].map(([label, value]) => (
                     <div key={label} className="bg-white/5 rounded-xl p-2">
-                      <p className="text-[11px] text-gray-500">{label}</p>
+                      <p className="text-[11px] text-gray-400">{label}</p>
                       <p className="text-white text-sm font-semibold">{value}</p>
                     </div>
                   ))}
@@ -307,7 +307,7 @@ function SponsorModal({ sponsor, contact, challenges, onClose }) {
           </label>
         </div>
 
-        <p className="text-xs text-gray-500 uppercase tracking-wide">Público (aparece na app)</p>
+        <p className="text-xs text-gray-400 uppercase tracking-wide">Público (aparece na app)</p>
         <label className="block">
           <span className="text-sm text-gray-400 block mb-1">Nome da marca</span>
           <input className={inputClass} value={form.name} onChange={set('name')} maxLength={60} placeholder="Ex: Bar Praia do Wimbi" />
@@ -317,7 +317,7 @@ function SponsorModal({ sponsor, contact, challenges, onClose }) {
           <input className={inputClass} value={form.website} onChange={set('website')} placeholder="https://..." />
         </label>
 
-        <p className="text-xs text-gray-500 uppercase tracking-wide pt-2">Dados fiscais (aparecem no relatório PDF)</p>
+        <p className="text-xs text-gray-400 uppercase tracking-wide pt-2">Dados fiscais (aparecem no relatório PDF)</p>
         <label className="block">
           <span className="text-sm text-gray-400 block mb-1">Razão social</span>
           <input className={inputClass} value={form.legalName} onChange={set('legalName')} maxLength={120} placeholder="Ex: Connection Mozambique, Lda" />
@@ -337,7 +337,7 @@ function SponsorModal({ sponsor, contact, challenges, onClose }) {
           <input className={inputClass} value={form.address} onChange={set('address')} maxLength={160} placeholder="Av., número, cidade" />
         </label>
 
-        <p className="text-xs text-gray-500 uppercase tracking-wide pt-2">Interno (só no painel)</p>
+        <p className="text-xs text-gray-400 uppercase tracking-wide pt-2">Interno (só no painel)</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label className="block">
             <span className="text-sm text-gray-400 block mb-1">Pessoa de contacto</span>

@@ -139,7 +139,7 @@ export default function UsersList() {
 
       <div className="flex flex-col lg:flex-row lg:flex-wrap gap-3 mb-4">
         <label className="flex items-center gap-2 bg-ink-800 border border-white/5 rounded-xl px-3 lg:flex-1 lg:min-w-[260px] focus-within:border-brand-500">
-          <Search className="w-4 h-4 text-gray-500" />
+          <Search className="w-4 h-4 text-gray-400" />
           <span className="sr-only">Pesquisar</span>
           <input
             type="search"
@@ -216,7 +216,7 @@ export default function UsersList() {
                       <span className="truncate">{user.name || 'Sem nome'}</span>
                       {user.verified && <BadgeCheck className="w-3.5 h-3.5 text-blue-400 flex-shrink-0" />}
                     </p>
-                    <p className="text-gray-500 text-xs truncate">@{user.username || 'sem-username'}</p>
+                    <p className="text-gray-400 text-xs truncate">@{user.username || 'sem-username'}</p>
                   </div>
                 </button>
               </div>
@@ -242,7 +242,7 @@ export default function UsersList() {
                 <input type="checkbox" aria-label="Seleccionar todos os visíveis" checked={allVisibleSelected} onChange={toggleAllVisible} className="accent-brand-600" />
               </th>
               {['Utilizador', 'Localização', 'Snaps', 'Publicações', 'Votos', 'Última actividade', 'Registo', 'Estado'].map((h) => (
-                <th key={h} scope="col" className="p-4 text-xs text-gray-500 font-medium uppercase whitespace-nowrap">{h}</th>
+                <th key={h} scope="col" className="p-4 text-xs text-gray-400 font-medium uppercase whitespace-nowrap">{h}</th>
               ))}
             </tr>
           </thead>
@@ -272,7 +272,7 @@ export default function UsersList() {
                           {user.name || 'Sem nome'}
                           {user.verified && <BadgeCheck className="w-3.5 h-3.5 text-blue-400" />}
                         </p>
-                        <p className="text-gray-500 text-xs">@{user.username || 'sem-username'}</p>
+                        <p className="text-gray-400 text-xs">@{user.username || 'sem-username'}</p>
                       </div>
                     </div>
                   </td>

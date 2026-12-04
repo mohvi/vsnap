@@ -17,9 +17,9 @@ export default function StatCard({ title, value, total, suffix, hint, icon: Icon
         <p className="text-white text-xl sm:text-2xl font-bold mt-1 break-words tabular-nums">
           {typeof value === 'number' ? formatNumber(value) : value}
           {suffix && <span className="text-gray-400 text-base font-semibold">{suffix}</span>}
-          {total != null && <span className="text-gray-500 text-sm font-normal"> / {formatNumber(total)}</span>}
+          {total != null && <span className="text-gray-400 text-sm font-normal"> / {formatNumber(total)}</span>}
         </p>
-        {hint && <p className="text-[11px] text-gray-500 mt-1">{hint}</p>}
+        {hint && <p className="text-[11px] text-gray-400 mt-1">{hint}</p>}
       </div>
       {Icon && (
         <div className={`p-2.5 sm:p-3 rounded-xl bg-gradient-to-br ${TONES[tone]} self-start`}>

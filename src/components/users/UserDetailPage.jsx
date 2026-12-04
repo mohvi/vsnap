@@ -56,7 +56,7 @@ function MiniStat({ icon: Icon, color, label, value }) {
     <div className="bg-ink-900 border border-white/5 rounded-2xl p-3 sm:p-4">
       <Icon className={`w-4 h-4 ${color} mb-2`} />
       <p className="text-white text-lg font-bold tabular-nums">{formatNumber(value)}</p>
-      <p className="text-gray-500 text-xs">{label}</p>
+      <p className="text-gray-400 text-xs">{label}</p>
     </div>
   );
 }
@@ -136,7 +136,7 @@ export default function UserDetailPage() {
               <span className="truncate">{user.name || 'Sem nome'}</span>
               {user.verified && <BadgeCheck className="w-5 h-5 text-blue-400 flex-shrink-0" />}
             </h1>
-            <p className="text-gray-500 text-sm">@{user.username || 'sem-username'}</p>
+            <p className="text-gray-400 text-sm">@{user.username || 'sem-username'}</p>
             <div className="flex flex-wrap gap-1.5 mt-3">
               {user.banned
                 ? <Badge tone="red" icon={Ban}>{user.bannedUntil ? `Banido até ${formatDate(user.bannedUntil)}` : 'Banido'}</Badge>
@@ -220,7 +220,7 @@ export default function UserDetailPage() {
                       <Icon className={`w-3 h-3 ${color}`} />
                     </span>
                     <p className="text-white text-sm break-words">{ev.text}</p>
-                    <p className="text-gray-500 text-xs">{formatDateTime(ev.at)}</p>
+                    <p className="text-gray-400 text-xs">{formatDateTime(ev.at)}</p>
                   </li>
                 );
               })}
@@ -236,11 +236,11 @@ export default function UserDetailPage() {
                   {e.mediaType === 'photo' || !e.mediaType ? (
                     <img src={e.mediaUrl} alt={e.caption || 'Publicação'} loading="lazy" className="w-full aspect-square object-cover" />
                   ) : (
-                    <div className="w-full aspect-square bg-black flex items-center justify-center"><ImageIcon className="w-6 h-6 text-gray-600" /></div>
+                    <div className="w-full aspect-square bg-black flex items-center justify-center"><ImageIcon className="w-6 h-6 text-gray-400" /></div>
                   )}
                   <div className="p-2.5">
                     <p className="text-white text-xs font-medium truncate">{e.challengeTitle}</p>
-                    <p className="text-gray-500 text-xs flex items-center justify-between gap-2 mt-0.5">
+                    <p className="text-gray-400 text-xs flex items-center justify-between gap-2 mt-0.5">
                       <span className="flex items-center gap-1"><Vote className="w-3 h-3" />{e.votes || 0}</span>
                       <span>{formatDate(e.createdAt)}</span>
                     </p>
@@ -257,7 +257,7 @@ export default function UserDetailPage() {
               {votesGiven.map((v) => (
                 <li key={v.challengeId} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                   <span className="text-white truncate">{v.challengeTitle}</span>
-                  <span className="text-gray-500 text-xs flex-shrink-0">{formatDateTime(v.votedAt)}</span>
+                  <span className="text-gray-400 text-xs flex-shrink-0">{formatDateTime(v.votedAt)}</span>
                 </li>
               ))}
             </ul>
@@ -273,7 +273,7 @@ export default function UserDetailPage() {
                 <li key={tx.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                   <div className="min-w-0">
                     <p className="text-white truncate">{tx.reason || tx.description || tx.type || 'Movimento'}</p>
-                    <p className="text-gray-500 text-xs">{formatDateTime(tx.at)}{tx.by ? ` · ${tx.by}` : ''}</p>
+                    <p className="text-gray-400 text-xs">{formatDateTime(tx.at)}{tx.by ? ` · ${tx.by}` : ''}</p>
                   </div>
                   <span className={`font-semibold tabular-nums flex-shrink-0 ${Number(tx.amount) < 0 ? 'text-red-400' : 'text-green-400'}`}>
                     {Number(tx.amount) > 0 ? '+' : ''}{formatNumber(tx.amount)}
@@ -298,7 +298,7 @@ function ReportList({ title, list, users, field }) {
   return (
     <div>
       <h3 className="text-gray-300 text-sm font-semibold mb-2">{title}</h3>
-      {list.length === 0 ? <p className="text-gray-600 text-sm py-3">Nenhuma.</p> : (
+      {list.length === 0 ? <p className="text-gray-400 text-sm py-3">Nenhuma.</p> : (
         <ul className="space-y-2">
           {list.map((r) => {
             const [label, tone] = REPORT_STATUS[r.status] || [r.status, 'gray'];
@@ -309,7 +309,7 @@ function ReportList({ title, list, users, field }) {
                   <span className="text-white">{r.reason || 'Sem motivo'}</span>
                   <Badge tone={tone}>{label}</Badge>
                 </div>
-                <p className="text-gray-500 text-xs mt-1">
+                <p className="text-gray-400 text-xs mt-1">
                   {formatDateTime(r.createdAt)}
                   {other && (
                     <>
@@ -360,7 +360,7 @@ function NotesTab({ uid, notes, warnings }) {
     <div className="grid md:grid-cols-2 gap-6">
       <div>
         <h3 className="text-gray-300 text-sm font-semibold mb-2 flex items-center gap-2"><StickyNote className="w-4 h-4" />Notas internas</h3>
-        <p className="text-gray-500 text-xs mb-3">Só os administradores vêem estas notas.</p>
+        <p className="text-gray-400 text-xs mb-3">Só os administradores vêem estas notas.</p>
         <form onSubmit={save} className="flex gap-2 mb-4">
           <input className={inputClass} placeholder="Escreve uma nota..." value={text} onChange={(e) => setText(e.target.value)} />
           <button disabled={busy || !text.trim()} className="px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium disabled:opacity-50">
@@ -372,12 +372,12 @@ function NotesTab({ uid, notes, warnings }) {
             <li key={n.id} className="p-3 bg-white/5 rounded-xl text-sm flex items-start gap-3">
               <div className="flex-1 min-w-0">
                 <p className="text-white break-words whitespace-pre-wrap">{n.text}</p>
-                <p className="text-gray-500 text-xs mt-1">{formatDateTime(n.createdAt)}{n.by ? ` · ${n.by}` : ''}</p>
+                <p className="text-gray-400 text-xs mt-1">{formatDateTime(n.createdAt)}{n.by ? ` · ${n.by}` : ''}</p>
               </div>
               <button
                 aria-label="Apagar nota"
                 onClick={() => runAction(() => deleteAdminNote(uid, n.id), { success: 'Nota apagada' })}
-                className="p-1.5 rounded-lg text-gray-500 hover:text-red-400 hover:bg-white/5"
+                className="p-1.5 rounded-lg text-gray-400 hover:text-red-400 hover:bg-white/5"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
@@ -387,12 +387,12 @@ function NotesTab({ uid, notes, warnings }) {
       </div>
       <div>
         <h3 className="text-gray-300 text-sm font-semibold mb-2 flex items-center gap-2"><MessageSquareWarning className="w-4 h-4" />Avisos</h3>
-        {warnings.length === 0 ? <p className="text-gray-600 text-sm py-3">Sem avisos.</p> : (
+        {warnings.length === 0 ? <p className="text-gray-400 text-sm py-3">Sem avisos.</p> : (
           <ul className="space-y-2">
             {warnings.map((w) => (
               <li key={w.id} className="p-3 bg-amber-500/5 border border-amber-500/20 rounded-xl text-sm">
                 <p className="text-amber-200 break-words">{w.reason}</p>
-                <p className="text-gray-500 text-xs mt-1">{formatDateTime(w.createdAt)}{w.by ? ` · ${w.by}` : ''}</p>
+                <p className="text-gray-400 text-xs mt-1">{formatDateTime(w.createdAt)}{w.by ? ` · ${w.by}` : ''}</p>
               </li>
             ))}
           </ul>

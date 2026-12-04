@@ -7,6 +7,7 @@ import { useAuth } from '../auth/AuthProvider';
 import { useAdminData } from '../data/AdminDataProvider';
 import { PageLoader } from '../components/ui/Spinner';
 import ErrorBoundary from '../components/ui/ErrorBoundary';
+import Logo from '../components/ui/Logo';
 
 const CommandPalette = lazy(() => import('./CommandPalette'));
 
@@ -22,21 +23,7 @@ function readCollapsed() {
 
 function Brand({ compact }) {
   return (
-    <div className="flex items-center gap-3 min-w-0">
-      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-accent-600 flex items-center justify-center shadow-lg shadow-brand-600/25 flex-shrink-0">
-        <span className="text-white font-bold text-lg leading-none">V</span>
-      </div>
-      {!compact && (
-        <div className="min-w-0">
-          <span className="text-white font-bold text-lg tracking-tight">
-            Vota<span className="text-brand-400">Snap</span>
-          </span>
-          <span className="block text-[10px] text-gray-500 font-medium uppercase tracking-wider">
-            Painel de gestão
-          </span>
-        </div>
-      )}
-    </div>
+    <Logo size={36} tone="light" showName={!compact} subtitle="Painel de gestão" />
   );
 }
 
@@ -47,7 +34,7 @@ function NavItem({ item, collapsed, count }) {
       to={item.path}
       title={collapsed ? item.label : undefined}
       className={({ isActive }) => `
-        group relative flex items-center gap-3 py-2 rounded-xl text-sm font-medium transition-colors
+        group relative flex items-center gap-3 min-h-[44px] py-2 rounded-xl text-sm font-medium transition-colors
         ${collapsed ? 'justify-center px-2' : 'px-3'}
         ${isActive ? 'bg-brand-600/15 text-white' : 'text-gray-400 hover:text-white hover:bg-white/5'}
       `}
@@ -92,7 +79,7 @@ function SidebarContent({ collapsed, onToggleCollapse, onClose }) {
           <button
             onClick={onToggleCollapse}
             aria-label={collapsed ? 'Expandir menu' : 'Recolher menu'}
-            className={`text-gray-500 hover:text-white hover:bg-white/5 rounded-lg p-1.5 transition-colors ${
+            className={`text-gray-400 hover:text-white hover:bg-white/5 rounded-lg p-1.5 transition-colors ${
               collapsed ? 'absolute -right-3 top-5 bg-ink-950 border border-white/10' : ''
             }`}
           >
@@ -100,7 +87,7 @@ function SidebarContent({ collapsed, onToggleCollapse, onClose }) {
           </button>
         )}
         {onClose && (
-          <button onClick={onClose} aria-label="Fechar menu" className="text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-white/5">
+          <button onClick={onClose} aria-label="Fechar menu" className="text-gray-400 hover:text-white p-2.5 -mr-2 rounded-lg hover:bg-white/5">
             <X className="w-5 h-5" />
           </button>
         )}
@@ -111,7 +98,7 @@ function SidebarContent({ collapsed, onToggleCollapse, onClose }) {
           <div key={group.label}>
             {collapsed
               ? <div className="mx-3 mb-2 border-t border-white/5" />
-              : <p className="px-3 mb-1.5 text-[10px] uppercase tracking-wider text-gray-600 font-semibold">{group.label}</p>}
+              : <p className="px-3 mb-1.5 text-[10px] uppercase tracking-wider text-gray-400 font-semibold">{group.label}</p>}
             <div className="space-y-0.5">
               {group.items.map((item) => (
                 <NavItem key={item.path} item={item} collapsed={collapsed} count={item.badge ? metrics[item.badge] : 0} />
@@ -129,16 +116,16 @@ function SidebarContent({ collapsed, onToggleCollapse, onClose }) {
           {!collapsed && (
             <div className="flex-1 min-w-0">
               <p className="text-white text-sm font-medium truncate">{user?.displayName || 'Administrador'}</p>
-              <p className="text-gray-500 text-xs truncate">{user?.email}</p>
+              <p className="text-gray-400 text-xs truncate">{user?.email}</p>
             </div>
           )}
           <button
             onClick={logout}
             aria-label="Terminar sessão"
             title="Terminar sessão"
-            className="text-gray-500 hover:text-red-400 transition-colors p-2 rounded-lg hover:bg-white/5"
+            className="text-gray-400 hover:text-red-400 transition-colors p-3 rounded-lg hover:bg-white/5"
           >
-            <LogOut className="w-4 h-4" />
+            <LogOut className="w-5 h-5" />
           </button>
         </div>
       </div>
@@ -222,7 +209,7 @@ export default function AdminLayout() {
             onClick={() => setDrawerOpen(true)}
             aria-label="Abrir menu"
             aria-expanded={drawerOpen}
-            className="lg:hidden p-2 -ml-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/5"
+            className="lg:hidden p-2.5 -ml-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-white/5"
           >
             <Menu className="w-6 h-6" />
           </button>

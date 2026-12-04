@@ -65,8 +65,8 @@ export default function WinnersConfirmation() {
       />
 
       {pending.length === 0 ? (
-        <div className="text-center py-20 text-gray-500">
-          <CheckCircle2 className="w-12 h-12 mx-auto mb-3 text-gray-600" />
+        <div className="text-center py-20 text-gray-400">
+          <CheckCircle2 className="w-12 h-12 mx-auto mb-3 text-gray-400" />
           Nenhum desafio aguarda confirmação
         </div>
       ) : (
@@ -91,7 +91,7 @@ export default function WinnersConfirmation() {
                         </span>
                       )}
                     </div>
-                    <p className="text-gray-500 text-sm flex items-center gap-1.5">
+                    <p className="text-gray-400 text-sm flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5" />
                       Terminou em {formatDateTime(challenge.processedAt)}
                     </p>
@@ -121,7 +121,7 @@ export default function WinnersConfirmation() {
                           isWinner ? 'bg-yellow-500/10 border border-yellow-500/30' : 'bg-white/5'
                         }`}
                       >
-                        <span className="text-gray-500 text-sm w-6">#{i + 1}</span>
+                        <span className="text-gray-400 text-sm w-6">#{i + 1}</span>
                         <Avatar user={user} size="w-8 h-8" textSize="text-xs" />
                         <p className="flex-1 min-w-0 text-white text-sm font-medium truncate">{user?.name || 'Utilizador'}</p>
                         <span className="text-brand-400 text-sm font-medium flex items-center gap-1">
@@ -142,7 +142,7 @@ export default function WinnersConfirmation() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-3 border-t border-white/5">
-                  <span className="text-gray-500 text-xs flex items-center gap-1.5 sm:flex-1">
+                  <span className="text-gray-400 text-xs flex items-center gap-1.5 sm:flex-1">
                     <Users className="w-3.5 h-3.5" />
                     {ranked.length} participantes
                   </span>
