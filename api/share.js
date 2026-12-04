@@ -5,7 +5,7 @@
 
 const DB_URL = (process.env.REACT_APP_FIREBASE_DATABASE_URL || 'https://votasnap-default-rtdb.firebaseio.com').replace(/\/$/, '');
 const SITE = 'https://votasnap.com';
-const DEFAULT_IMAGE = `${SITE}/logo512.png`;
+const DEFAULT_IMAGE = `${SITE}/og-image.jpg`;
 const SAFE_ID = /^[A-Za-z0-9_.-]{1,64}$/;
 
 const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
