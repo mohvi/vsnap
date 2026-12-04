@@ -11,6 +11,12 @@ body {
   overflow-x: hidden;
 }
 
+/* Páginas públicas (PublicLayout): fundo branco também no "overscroll". */
+html.public-page,
+html.public-page body {
+  @apply bg-white text-neutral-900;
+}
+
 /* Relatórios para as marcas (BrandReportPage): folhas A4 com numeração. */
 @media print {
   @page {

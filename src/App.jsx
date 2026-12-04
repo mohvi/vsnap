@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import ErrorBoundary from './components/ui/ErrorBoundary';
 import { Toaster } from 'sonner';
 import { PageLoader } from './components/ui/Spinner';
@@ -28,6 +28,8 @@ const AuditLog = lazy(() => import('./components/AuditLog'));
 const InviteCampaignsPage = lazy(() => import('./components/InviteCampaignsPage'));
 const NotificationsPage = lazy(() => import('./components/NotificationsPage'));
 const AdminBareShell = lazy(() => import('./auth/AdminRoot').then((m) => ({ default: m.AdminBareShell })));
+const HomePage = lazy(() => import('./public/HomePage'));
+const NotFoundPage = lazy(() => import('./public/NotFoundPage'));
 const BrandReportPage = lazy(() => import('./components/BrandReportPage'));
 const PrizeDeliveriesPage = lazy(() => import('./components/PrizeDeliveriesPage'));
 
@@ -35,7 +37,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ErrorBoundary>
-      <Suspense fallback={<PageLoader fullScreen />}>
+      <Suspense fallback={<PageLoader light />}>
         <Routes>
           {/* Públicas */}
           <Route path="/policy" element={<PrivacyPolicy />} />
@@ -72,8 +74,8 @@ export default function App() {
             </Route>
           </Route>
 
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
       </ErrorBoundary>
