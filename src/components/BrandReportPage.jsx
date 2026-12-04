@@ -84,7 +84,7 @@ function DailyChart({ daily }) {
         const x = LEFT + i * bw;
         return (
           <g key={d.day}>
-            <rect x={x + bw * 0.15} y={y(d.votes)} width={bw * 0.7} height={TOP + H - y(d.votes)} rx="2" fill="#FF286A" />
+            <rect x={x + bw * 0.15} y={y(d.votes)} width={bw * 0.7} height={TOP + H - y(d.votes)} rx="2" fill="#673AB7" />
             {d.entries > 0 && <circle cx={x + bw / 2} cy={y(d.votes) - 7} r="3.5" fill="#111827" />}
             {i % every === 0 && (
               <text x={x + bw / 2} y={TOP + H + 15} fontSize="9" fill="#6b7280" textAnchor="middle">{d.day.slice(8)}/{d.day.slice(5, 7)}</text>

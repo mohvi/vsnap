@@ -19,20 +19,21 @@ module.exports = {
           600: '#3F51B5',
           700: '#303F9F',
         },
-        // Painel de administração: mesma identidade da app (constants/theme.ts),
-        // rosa #FF286A → laranja #FF8C5A.
+        // Painel de administração (fundo escuro): roxo → azul do logótipo.
+        // 300–500 são tons claros para texto sobre #0D0D0D (≥ 5:1);
+        // 600 é o roxo do logótipo, com texto branco por cima (7,3:1).
         brand: {
-          300: '#FF8FB0',
-          400: '#FF5C8D',
-          500: '#FF3D78',
-          600: '#FF286A',
-          700: '#D91B57',
+          300: '#D1C4E9',
+          400: '#B39DDB',
+          500: '#9575CD',
+          600: '#673AB7',
+          700: '#5E35B1',
         },
         accent: {
-          300: '#FFC0A3',
-          400: '#FFA47C',
-          500: '#FF9468',
-          600: '#FF8C5A',
+          300: '#C5CAE9',
+          400: '#9FA8DA',
+          500: '#7986CB',
+          600: '#3F51B5',
         },
         ink: {
           950: '#0D0D0D',

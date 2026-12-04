@@ -16,7 +16,7 @@ function niceMax(max) {
  * Uma série só: o título do cartão identifica-a, sem legenda. Tooltip por barra
  * e tabela para leitores de ecrã.
  */
-export default function BarChart({ data, height = 180, color = '#FF286A', valueLabel = 'Valor', formatValue = formatNumber, xLabel }) {
+export default function BarChart({ data, height = 180, color = '#673AB7', valueLabel = 'Valor', formatValue = formatNumber, xLabel }) {
   const [hover, setHover] = useState(null);
   // O viewBox acompanha a largura real, para o texto dos eixos não encolher em ecrãs pequenos.
   const boxRef = useRef(null);
