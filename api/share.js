@@ -70,6 +70,9 @@ async function metaFor(query) {
 
 function injectMeta(html, meta) {
   const tags = [
+    `<meta name="description" content="${escapeHtml(meta.description)}" />`,
+    '<meta property="og:site_name" content="VotaSnap" />',
+    '<meta property="og:locale" content="pt_MZ" />',
     `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
     `<meta property="og:image" content="${escapeHtml(meta.image)}" />`,
@@ -78,7 +81,7 @@ function injectMeta(html, meta) {
     '<meta name="twitter:card" content="summary_large_image" />',
   ].join('\n    ');
   return html
-    .replace(/\s*<meta (property="og:[^"]+"|name="twitter:[^"]+")[^>]*>/g, '')
+    .replace(/\s*<meta (property="og:[^"]+"|name="twitter:[^"]+"|name="description")[^>]*>/g, '')
     .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(meta.title)}</title>`)
     .replace('</head>', `    ${tags}\n  </head>`);
 }

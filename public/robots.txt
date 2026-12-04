@@ -1,3 +1,18 @@
-# https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /login
+Disallow: /dashboard
+Disallow: /cc
+Disallow: /cl
+Disallow: /marcas
+Disallow: /ul
+Disallow: /auditoria
+Disallow: /convites
+Disallow: /notificacoes
+Disallow: /wc
+Disallow: /premios
+Disallow: /mc
+Disallow: /mock
+Disallow: /relatorio
+
+Sitemap: https://votasnap.com/sitemap.xml
