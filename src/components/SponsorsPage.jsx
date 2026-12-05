@@ -2,17 +2,21 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage';
 import {
-  Building2, Plus, Edit2, Globe, Phone, Mail, BarChart3, Upload, X, Power, Search, FileText,
+  Building2, Plus, Edit2, Globe, Phone, Mail, BarChart3, Upload, X, Power, Search, FileText, Download, MessageCircle,
 } from 'lucide-react';
 import { storage } from '../fb';
 import { useAdminData } from '../data/AdminDataProvider';
 import { newSponsorId, saveCompanySettings, saveSponsor, setSponsorActive } from '../data/actions';
-import { computeSponsorSummary, toList } from '../data/metrics';
+import {
+  SPONSOR_FILTERS, SPONSOR_SORTS, buildSponsorRows, buildSponsorsCsv, contactLinks, filterSponsors, sortSponsors, sponsorTotals,
+} from '../data/sponsors';
 import { runAction } from '../utils/runAction';
+import { downloadCsv } from '../utils/csv';
 import { formatNumber } from '../utils/format';
 import { PageLoader } from './ui/Spinner';
 import PageHeader from './ui/PageHeader';
 import Modal, { ModalButton } from './ui/Modal';
+import { selectClass } from './ui/fields';
 
 const MAX_LOGO_BYTES = 2 * 1024 * 1024;
 const inputClass = 'w-full bg-ink-800 border border-white/5 rounded-xl p-3 text-white outline-none focus:border-brand-500';
@@ -33,15 +37,26 @@ export default function SponsorsPage() {
   const [editing, setEditing] = useState(null); // null | { id?: string }
   const [editingCompany, setEditingCompany] = useState(false);
   const [search, setSearch] = useState('');
+  const [status, setStatus] = useState('all');
+  const [sort, setSort] = useState('name');
 
-  const list = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return toList(sponsors)
-      .filter((s) => !q || s.name?.toLowerCase().includes(q))
-      .sort((a, b) => (a.active === false) - (b.active === false) || (a.name || '').localeCompare(b.name || ''));
-  }, [sponsors, search]);
+  const rows = useMemo(
+    () => buildSponsorRows({ sponsors, sponsorPrivate, challenges, challengeDeals }),
+    [sponsors, sponsorPrivate, challenges, challengeDeals],
+  );
+  const totals = useMemo(() => sponsorTotals(rows), [rows]);
+  const list = useMemo(() => sortSponsors(filterSponsors(rows, { search, status }), sort), [rows, search, status, sort]);
 
   if (loading) return <PageLoader />;
+
+  const exportCsv = () => downloadCsv(`marcas-${new Date().toISOString().slice(0, 10)}.csv`, buildSponsorsCsv(list));
+  const toggleStatus = (key) => setStatus((s) => (s === key ? 'all' : key));
+  const cards = [
+    { key: 'active', label: 'Marcas activas', value: formatNumber(totals.active), hint: `${formatNumber(totals.total)} no total` },
+    { key: 'all', label: 'Desafios patrocinados', value: formatNumber(totals.challenges) },
+    { key: 'all', label: 'Recebido', value: `${formatNumber(totals.receivedMzn)} MZN`, tone: 'text-green-400' },
+    { key: 'pending', label: 'Por receber', value: `${formatNumber(totals.pendingMzn)} MZN`, hint: `${formatNumber(totals.pendingSponsors)} marca(s)`, tone: 'text-amber-400' },
+  ];
 
   return (
     <div className="max-w-6xl mx-auto p-4 sm:p-6">
@@ -52,6 +67,12 @@ export default function SponsorsPage() {
         subtitle="Patrocinadores dos desafios. Nome e logótipo aparecem na app; contactos e valores ficam só no painel."
         actions={(
           <>
+            <button
+              onClick={exportCsv}
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/5 hover:bg-white/10 rounded-xl text-gray-200 font-medium text-sm"
+            >
+              <Download className="w-4 h-4" /> CSV ({formatNumber(list.length)})
+            </button>
             <button
               onClick={() => setEditingCompany(true)}
               className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/5 hover:bg-white/10 rounded-xl text-gray-200 font-medium text-sm"
@@ -68,28 +89,56 @@ export default function SponsorsPage() {
         )}
       />
 
-      <label className="flex items-center gap-2 bg-ink-800 border border-white/5 rounded-xl px-3 mb-6 focus-within:border-brand-500">
-        <Search className="w-4 h-4 text-gray-400" />
-        <span className="sr-only">Pesquisar marcas</span>
-        <input
-          type="search"
-          className="w-full bg-transparent py-3 text-white outline-none text-sm"
-          placeholder="Pesquisar marca..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </label>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+        {cards.map((c) => {
+          const active = c.key !== 'all' && status === c.key;
+          return (
+            <button
+              key={c.label}
+              type="button"
+              onClick={() => toggleStatus(c.key)}
+              aria-pressed={active}
+              className={`text-left bg-ink-900 border rounded-2xl p-4 min-h-[44px] transition-colors ${active ? 'border-brand-500' : 'border-white/5 hover:border-brand-500/30'}`}
+            >
+              <p className="text-gray-400 text-xs">{c.label}</p>
+              <p className={`text-lg sm:text-xl font-bold mt-1 tabular-nums break-words ${c.tone || 'text-white'}`}>{c.value}</p>
+              {c.hint && <p className="text-[11px] text-gray-400 mt-1">{c.hint}</p>}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex flex-col sm:flex-row gap-3 mb-6">
+        <label className="flex items-center gap-2 bg-ink-800 border border-white/5 rounded-xl px-3 sm:flex-1 focus-within:border-brand-500">
+          <Search className="w-4 h-4 text-gray-400" />
+          <span className="sr-only">Pesquisar marcas</span>
+          <input
+            type="search"
+            className="w-full bg-transparent py-3 text-white outline-none text-sm"
+            placeholder="Marca, contacto, sector ou email..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </label>
+        <div className="grid grid-cols-2 sm:flex gap-3">
+          <select aria-label="Filtrar marcas" className={selectClass} value={status} onChange={(e) => setStatus(e.target.value)}>
+            {Object.entries(SPONSOR_FILTERS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
+          <select aria-label="Ordenar marcas" className={selectClass} value={sort} onChange={(e) => setSort(e.target.value)}>
+            {Object.entries(SPONSOR_SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
+        </div>
+      </div>
 
       {list.length === 0 ? (
         <div className="text-center py-20 text-gray-400">
-          {search ? 'Nenhuma marca encontrada' : 'Ainda não há marcas. Cria a primeira para lançar um desafio patrocinado.'}
+          {rows.length ? 'Nenhuma marca com estes filtros.' : 'Ainda não há marcas. Cria a primeira para lançar um desafio patrocinado.'}
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {list.map((sponsor) => {
-            const summary = computeSponsorSummary(sponsor.id, challenges, challengeDeals);
-            const contact = sponsorPrivate[sponsor.id] || {};
-            const inactive = sponsor.active === false;
+            const { summary, contact, inactive } = sponsor;
+            const links = contactLinks(contact.contactPhone);
             return (
               <article
                 key={sponsor.id}
@@ -144,6 +193,21 @@ export default function SponsorsPage() {
                   >
                     <BarChart3 className="w-4 h-4" /> Relatórios
                   </Link>
+                  {links && (
+                    <>
+                      <a href={links.tel} aria-label={`Ligar para ${sponsor.name}`} title="Ligar" className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white">
+                        <Phone className="w-4 h-4" />
+                      </a>
+                      <a href={links.whatsapp} target="_blank" rel="noreferrer" aria-label={`WhatsApp de ${sponsor.name}`} title="WhatsApp" className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-green-400">
+                        <MessageCircle className="w-4 h-4" />
+                      </a>
+                    </>
+                  )}
+                  {contact.contactEmail && (
+                    <a href={`mailto:${contact.contactEmail}`} aria-label={`Enviar email a ${sponsor.name}`} title="Email" className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white">
+                      <Mail className="w-4 h-4" />
+                    </a>
+                  )}
                   <button
                     onClick={() => setEditing(sponsor)}
                     aria-label="Editar marca"
