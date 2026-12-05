@@ -103,18 +103,13 @@ usá-los para não voltar a pagar a participação.
 
 A app envia em cada pedido o token Firebase App Check (`X-Firebase-AppCheck`,
 Play Integrity) e um ID do telemóvel (`X-Device-Id`). A porta
-[`api/challenge-action.js`](api/challenge-action.js) usa-os assim
-(ver [`api/_lib/security.js`](api/_lib/security.js)):
-
-| Variável na Vercel | Valores | Efeito |
-|---|---|---|
-| `APP_CHECK_MODE` | `monitor` (omissão), `enforce`, `off` | Em `enforce` recusa pedidos que não vêm da app verdadeira |
-| `DEVICE_LIMIT` | `on` (omissão), `off` | Num desafio, cada telemóvel vota e participa com uma só conta |
-| `DEVICE_SALT` | texto secreto | Sal do hash do ID do telemóvel (só se guarda o hash) |
+[`api/challenge-action.js`](api/challenge-action.js) verifica o App Check
+(`APP_CHECK_MODE` na Vercel: `monitor` por omissão, `enforce` ou `off`) e passa
+os dois cabeçalhos ao backend (`mpesa_api_votasnap/security.js`), que aplica o
+limite de contas por telemóvel e de uma conta por telemóvel em cada desafio.
 
 Contas no mesmo telemóvel ficam com `riskFlags.sharedDevice` e aparecem como
-"Risco" em Utilizadores. Os dados ficam em `deviceAccounts/` e `deviceActions/`
-(só o servidor escreve).
+"Risco" em Utilizadores.
 
 ## Deploy (Vercel)
 

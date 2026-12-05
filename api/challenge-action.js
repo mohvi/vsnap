@@ -63,25 +63,6 @@ module.exports = async (req, res) => {
     return json(res, 403, { success: false, error: 'Actualiza a VotaSnap pela Play Store para continuar.' });
   }
 
-  // Um telemóvel, uma conta por desafio. Tirar o voto não é limitado.
-  const device = security.deviceKey(req.headers['x-device-id']);
-  const removing = action === 'vote' && body.remove === true;
-  const deviceRef = device ? db.ref(`deviceActions/${body.challengeId}/${action}/${device}`) : null;
-  if (device) {
-    try {
-      await security.recordDevice(db, device, uid);
-      if (deviceRef && !removing && security.deviceLimitOn()) {
-        const previous = (await deviceRef.get()).val();
-        if (security.deviceConflict(previous, uid)) {
-          return json(res, 403, { success: false, error: security.DEVICE_MESSAGES[action] });
-        }
-      }
-    } catch (err) {
-      // Uma falha aqui não deve impedir quem está de boa fé.
-      console.error('[challenge-action] registo do telemóvel falhou', err);
-    }
-  }
-
   try {
     const [challenge, demographics, province] = await Promise.all([
       db.ref(`challenges/${body.challengeId}`).get().then((s) => s.val()),
@@ -95,28 +76,19 @@ module.exports = async (req, res) => {
     return json(res, 503, { success: false, error: 'Serviço indisponível. Tenta novamente.' });
   }
 
-  // Reencaminha para o backend e devolve a resposta tal como veio.
+  // Reencaminha para o backend e devolve a resposta tal como veio. O backend
+  // volta a verificar o App Check e aplica o limite de uma conta por telemóvel.
   try {
     const upstream = await fetch(`${BACKEND_URL}/api/challenges/${action}`, {
       method: 'POST',
-      headers: { Accept: 'application/json', 'Content-Type': 'application/json', Authorization: header },
+      headers: {
+        Accept: 'application/json', 'Content-Type': 'application/json', Authorization: header,
+        ...security.forwardHeaders(req.headers),
+      },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(50000),
     });
     const text = await upstream.text();
-    // Depois de o backend aceitar, guarda que conta usou este telemóvel.
-    if (deviceRef && upstream.ok) {
-      try {
-        if (removing) {
-          const current = (await deviceRef.get()).val();
-          if (current?.uid === uid) await deviceRef.remove();
-        } else {
-          await deviceRef.set({ uid, at: Date.now() });
-        }
-      } catch (err) {
-        console.error('[challenge-action] registo da acção falhou', err);
-      }
-    }
     res.statusCode = upstream.status;
     res.setHeader('Content-Type', upstream.headers.get('content-type') || 'application/json');
     res.setHeader('Cache-Control', 'no-store');
