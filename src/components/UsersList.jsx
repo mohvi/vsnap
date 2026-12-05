@@ -7,7 +7,8 @@ import {
 import { useAdminData } from '../data/AdminDataProvider';
 import { unbanUsers } from '../data/actions';
 import {
-  ACTIVITY_FILTERS, SORTS, STATUS_FILTERS, buildUserIndex, buildUsersCsv, filterUsers, indexRow, isBanExpired, sortUsers,
+  ACTIVITY_FILTERS, AGE_FILTERS, INTEREST_FILTERS, SIGNUP_FILTERS, SORTS, STATUS_FILTERS,
+  buildUserIndex, buildUsersCsv, filterUsers, indexRow, isBanExpired, sortUsers, summarizeUsers,
 } from '../data/users';
 import { runAction } from '../utils/runAction';
 import { downloadCsv } from '../utils/csv';
@@ -38,6 +39,26 @@ function StatusBadges({ user }) {
   );
 }
 
+const DEFAULT_FILTERS = {
+  search: '', status: 'all', activity: 'all', province: 'all', city: 'all', age: 'all', interest: 'all', signup: 'all',
+};
+
+// Cartão de resumo que também aplica um filtro rápido.
+function SummaryCard({ label, value, hint, active, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`text-left bg-ink-900 border rounded-2xl p-4 min-h-[44px] transition-colors ${active ? 'border-brand-500' : 'border-white/5 hover:border-brand-500/30'}`}
+    >
+      <p className="text-gray-400 text-xs">{label}</p>
+      <p className="text-white text-xl sm:text-2xl font-bold mt-1 tabular-nums">{formatNumber(value)}</p>
+      {hint && <p className="text-[11px] text-gray-400 mt-1">{hint}</p>}
+    </button>
+  );
+}
+
 function Select({ label, value, onChange, options }) {
   return (
     <select aria-label={label} className={selectClass} value={value} onChange={(e) => onChange(e.target.value)}>
@@ -48,8 +69,9 @@ function Select({ label, value, onChange, options }) {
 
 export default function UsersList() {
   const navigate = useNavigate();
-  const { loading, users, entries, votes, reports } = useAdminData();
-  const [filters, setFilters] = useState({ search: '', status: 'all', activity: 'all', province: 'all', city: 'all' });
+  const { loading, users, entries, votes, reports, userDemographics } = useAdminData();
+  const demographics = useMemo(() => userDemographics || {}, [userDemographics]);
+  const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const [sort, setSort] = useState('recent');
   const [selected, setSelected] = useState(() => new Set());
   const [modal, setModal] = useState(null); // { type: 'ban' | 'warn', users: [] }
@@ -70,9 +92,10 @@ export default function UsersList() {
   }, [list, filters.province]);
 
   const filtered = useMemo(
-    () => sortUsers(filterUsers(list, filters, index), sort, index),
-    [list, filters, index, sort],
+    () => sortUsers(filterUsers(list, filters, index, Date.now(), demographics), sort, index),
+    [list, filters, index, sort, demographics],
   );
+  const summary = useMemo(() => summarizeUsers(list, index, demographics), [list, index, demographics]);
 
   const counts = useMemo(() => ({
     banned: list.filter((u) => u.banned).length,
@@ -99,8 +122,22 @@ export default function UsersList() {
   const clearSelection = () => setSelected(new Set());
 
   const exportCsv = (rows) => {
-    downloadCsv(`utilizadores-${new Date().toISOString().slice(0, 10)}.csv`, buildUsersCsv(rows, index));
+    downloadCsv(`utilizadores-${new Date().toISOString().slice(0, 10)}.csv`, buildUsersCsv(rows, index, demographics));
   };
+
+  // Atalhos dos cartões: aplicam um filtro, ou limpam-no se já estiver activo.
+  const quick = {
+    all: { ...DEFAULT_FILTERS, search: filters.search },
+    new7: { ...DEFAULT_FILTERS, search: filters.search, signup: '7d' },
+    banned: { ...DEFAULT_FILTERS, search: filters.search, status: 'banned' },
+    noAge: { ...DEFAULT_FILTERS, search: filters.search, age: 'unknown' },
+  };
+  const isQuick = (key) => Object.keys(DEFAULT_FILTERS).every((k) => filters[k] === quick[key][k]);
+  const applyQuick = (key) => {
+    setFilters(isQuick(key) ? quick.all : quick[key]);
+    setVisibleCount(PAGE_SIZE);
+  };
+  const activeFilters = Object.keys(DEFAULT_FILTERS).filter((k) => k !== 'search' && filters[k] !== 'all').length;
 
   const liftExpired = () => runAction(
     () => unbanUsers(list.filter((u) => isBanExpired(u)).map((u) => u.uid)),
@@ -137,6 +174,13 @@ export default function UsersList() {
         </div>
       )}
 
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+        <SummaryCard label="Utilizadores" value={summary.total} hint={`${formatNumber(summary.active7)} activos nos últimos 7 dias`} active={isQuick('all')} onClick={() => applyQuick('all')} />
+        <SummaryCard label="Novos em 7 dias" value={summary.new7} hint={`${formatNumber(summary.new30)} em 30 dias`} active={isQuick('new7')} onClick={() => applyQuick('new7')} />
+        <SummaryCard label="Banidos" value={summary.banned} hint={counts.expired ? `${counts.expired} com prazo terminado` : undefined} active={isQuick('banned')} onClick={() => applyQuick('banned')} />
+        <SummaryCard label="Sem idade indicada" value={summary.total - summary.withAge} hint={`${formatNumber(summary.withAge)} indicaram a idade`} active={isQuick('noAge')} onClick={() => applyQuick('noAge')} />
+      </div>
+
       <div className="flex flex-col lg:flex-row lg:flex-wrap gap-3 mb-4">
         <label className="flex items-center gap-2 bg-ink-800 border border-white/5 rounded-xl px-3 lg:flex-1 lg:min-w-[260px] focus-within:border-brand-500">
           <Search className="w-4 h-4 text-gray-400" />
@@ -164,9 +208,25 @@ export default function UsersList() {
             onChange={(v) => setFilter('city', v)}
             options={{ all: 'Todas as cidades', ...Object.fromEntries(cities.map((c) => [c, c])) }}
           />
+          <Select label="Filtrar por idade" value={filters.age} onChange={(v) => setFilter('age', v)} options={AGE_FILTERS} />
+          <Select label="Filtrar por interesse" value={filters.interest} onChange={(v) => setFilter('interest', v)} options={INTEREST_FILTERS} />
+          <Select label="Filtrar por data de registo" value={filters.signup} onChange={(v) => setFilter('signup', v)} options={SIGNUP_FILTERS} />
           <Select label="Ordenar" value={sort} onChange={setSort} options={SORTS} />
+          {activeFilters > 0 && (
+            <button
+              type="button"
+              onClick={() => applyQuick('all')}
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 text-sm"
+            >
+              <X className="w-4 h-4" /> Limpar filtros ({activeFilters})
+            </button>
+          )}
         </div>
       </div>
+      <p className="text-xs text-gray-400 mb-3">
+        {formatNumber(filtered.length)} de {formatNumber(list.length)} utilizador(es) com estes filtros.
+        Idade e interesses só existem para quem os indicou na app.
+      </p>
 
       {selected.size > 0 && (
         <div className="sticky top-16 z-20 mb-4 p-3 bg-ink-800 border border-brand-500/30 rounded-xl flex flex-wrap items-center gap-2 shadow-lg">

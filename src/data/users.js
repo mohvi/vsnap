@@ -1,5 +1,6 @@
 import { DAY_MS } from '../config';
 import { toCsv } from '../utils/csv';
+import { AGE_BANDS, INTEREST_OPTIONS, ageBand, userAge } from './audience';
 
 // Funções puras para a gestão de utilizadores (lista, ficha, exportação).
 
@@ -83,10 +84,70 @@ export const SORTS = {
   reports: 'Mais denunciados',
 };
 
-export function filterUsers(list, { search = '', status = 'all', activity = 'all', province = 'all', city = 'all' }, index, now = Date.now()) {
+export const SIGNUP_FILTERS = {
+  all: 'Qualquer data de registo',
+  '7d': 'Registados há 7 dias',
+  '30d': 'Registados há 30 dias',
+  '90d': 'Registados há 90 dias',
+  older: 'Registados há mais de 90 dias',
+};
+
+export const AGE_FILTERS = {
+  all: 'Todas as idades',
+  ...Object.fromEntries(AGE_BANDS.map((b) => [b.label, `${b.label} anos`])),
+  unknown: 'Sem idade indicada',
+};
+
+export const INTEREST_FILTERS = {
+  all: 'Todos os interesses',
+  ...Object.fromEntries(INTEREST_OPTIONS.map((i) => [i.value, i.label])),
+  none: 'Sem interesses indicados',
+};
+
+const userInterests = (demographics, uid) =>
+  Object.entries(demographics?.[uid]?.interests || {}).filter(([, on]) => on === true).map(([k]) => k);
+
+function matchesSignup(createdAt, signup, now) {
+  if (signup === 'all') return true;
+  if (!createdAt) return false;
+  const age = now - createdAt;
+  if (signup === 'older') return age > 90 * DAY_MS;
+  return age <= parseInt(signup, 10) * DAY_MS;
+}
+
+// Números do topo da lista. Contas fake (mock) ficam de fora.
+export function summarizeUsers(list, index, demographics = {}, now = Date.now()) {
+  const real = list.filter((u) => !u.isFake);
+  const within = (ts, days) => !!ts && now - ts <= days * DAY_MS;
+  return {
+    total: real.length,
+    new7: real.filter((u) => within(u.createdAt, 7)).length,
+    new30: real.filter((u) => within(u.createdAt, 30)).length,
+    active7: real.filter((u) => within(indexRow(index, u.uid).lastActiveAt, 7)).length,
+    banned: real.filter((u) => u.banned).length,
+    withAge: real.filter((u) => userAge(demographics, u.uid, now) !== null).length,
+  };
+}
+
+export function filterUsers(
+  list,
+  { search = '', status = 'all', activity = 'all', province = 'all', city = 'all', age = 'all', interest = 'all', signup = 'all' },
+  index,
+  now = Date.now(),
+  demographics = {},
+) {
   const q = search.trim().toLowerCase();
   return list.filter((u) => {
     const row = indexRow(index, u.uid);
+    if (!matchesSignup(u.createdAt, signup, now)) return false;
+    if (age !== 'all') {
+      const band = ageBand(userAge(demographics, u.uid, now));
+      if (age === 'unknown' ? band !== null : band !== age) return false;
+    }
+    if (interest !== 'all') {
+      const mine = userInterests(demographics, u.uid);
+      if (interest === 'none' ? mine.length > 0 : !mine.includes(interest)) return false;
+    }
     const matchesSearch = !q
       || u.name?.toLowerCase().includes(q)
       || u.username?.toLowerCase().includes(q)
@@ -124,16 +185,21 @@ export function sortUsers(list, sort, index) {
 
 const isoDate = (ts) => (ts ? new Date(ts).toISOString().slice(0, 10) : '');
 
-export function buildUsersCsv(list, index) {
+const interestLabel = (v) => INTEREST_OPTIONS.find((i) => i.value === v)?.label || v;
+
+export function buildUsersCsv(list, index, demographics = {}, now = Date.now()) {
   return toCsv([
     ['ID', 'Nome', 'Username', 'Telefone', 'Província', 'Cidade', 'Snaps', 'Vitórias', 'Publicações', 'Votos dados',
-      'Denúncias recebidas', 'Avisos', 'Estado', 'Banido até', 'Registado em', 'Última actividade'],
+      'Denúncias recebidas', 'Avisos', 'Estado', 'Banido até', 'Registado em', 'Última actividade',
+      'Idade', 'Faixa etária', 'Interesses'],
     ...list.map((u) => {
       const row = indexRow(index, u.uid);
+      const age = userAge(demographics, u.uid, now);
       return [
         u.uid, u.name || '', u.username || '', u.phone || '', u.province || '', u.city || '',
         u.snaps || 0, u.wins || 0, row.entriesCount, row.votesCount, row.reportsReceived, u.warningsCount || 0,
         u.banned ? 'Banido' : 'Activo', isoDate(u.bannedUntil), isoDate(u.createdAt), isoDate(row.lastActiveAt),
+        age ?? '', ageBand(age) || '', userInterests(demographics, u.uid).map(interestLabel).join(', '),
       ];
     }),
   ]);
