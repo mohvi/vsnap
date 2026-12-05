@@ -99,6 +99,23 @@ têm de coincidir com as Cloud Functions. Ao reverter um desafio é gravado
 `revertCount`/`revertedAt` — a Cloud Function que processa o fim do desafio deve
 usá-los para não voltar a pagar a participação.
 
+## Contas falsas e bots
+
+A app envia em cada pedido o token Firebase App Check (`X-Firebase-AppCheck`,
+Play Integrity) e um ID do telemóvel (`X-Device-Id`). A porta
+[`api/challenge-action.js`](api/challenge-action.js) usa-os assim
+(ver [`api/_lib/security.js`](api/_lib/security.js)):
+
+| Variável na Vercel | Valores | Efeito |
+|---|---|---|
+| `APP_CHECK_MODE` | `monitor` (omissão), `enforce`, `off` | Em `enforce` recusa pedidos que não vêm da app verdadeira |
+| `DEVICE_LIMIT` | `on` (omissão), `off` | Num desafio, cada telemóvel vota e participa com uma só conta |
+| `DEVICE_SALT` | texto secreto | Sal do hash do ID do telemóvel (só se guarda o hash) |
+
+Contas no mesmo telemóvel ficam com `riskFlags.sharedDevice` e aparecem como
+"Risco" em Utilizadores. Os dados ficam em `deviceAccounts/` e `deviceActions/`
+(só o servidor escreve).
+
 ## Deploy (Vercel)
 
 O [`vercel.json`](vercel.json) define o build (`npm run build` → `build/`) e o

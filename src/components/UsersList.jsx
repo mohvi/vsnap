@@ -8,7 +8,7 @@ import { useAdminData } from '../data/AdminDataProvider';
 import { unbanUsers } from '../data/actions';
 import {
   ACTIVITY_FILTERS, AGE_FILTERS, INTEREST_FILTERS, SIGNUP_FILTERS, SORTS, STATUS_FILTERS,
-  buildUserIndex, buildUsersCsv, filterUsers, indexRow, isBanExpired, sortUsers, summarizeUsers,
+  buildUserIndex, buildUsersCsv, filterUsers, indexRow, isBanExpired, isFlagged, sortUsers, summarizeUsers,
 } from '../data/users';
 import { runAction } from '../utils/runAction';
 import { downloadCsv } from '../utils/csv';
@@ -31,7 +31,7 @@ function StatusBadges({ user }) {
         ? <Badge tone="red">{user.bannedUntil ? `Banido até ${formatDate(user.bannedUntil)}` : 'Banido'}</Badge>
         : <Badge tone="green">Activo</Badge>}
       {isBanExpired(user) && <Badge tone="amber">Prazo terminou</Badge>}
-      {user.riskFlags?.sharedPushToken && (
+      {isFlagged(user) && (
         <Badge tone="amber" icon={AlertTriangle} title="Aparelho partilhado com outra conta">Risco</Badge>
       )}
       {(user.warningsCount || 0) > 0 && <Badge tone="amber" icon={MessageSquareWarning}>{user.warningsCount}</Badge>}
@@ -99,7 +99,7 @@ export default function UsersList() {
 
   const counts = useMemo(() => ({
     banned: list.filter((u) => u.banned).length,
-    flagged: list.filter((u) => u.riskFlags?.sharedPushToken).length,
+    flagged: list.filter(isFlagged).length,
     expired: list.filter((u) => isBanExpired(u)).length,
   }), [list]);
 

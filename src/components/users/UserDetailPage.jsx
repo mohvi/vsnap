@@ -11,7 +11,7 @@ import { useAdminData } from '../../data/AdminDataProvider';
 import { addAdminNote, deleteAdminNote, unbanUsers } from '../../data/actions';
 import { getUserEntries, getUserVotesGiven } from '../../data/metrics';
 import {
-  buildUserIndex, buildUserTimeline, indexRow, isBanExpired, userReports, userSnapsHistory,
+  buildUserIndex, buildUserTimeline, indexRow, isBanExpired, isFlagged, sharedAccountUids, userReports, userSnapsHistory,
 } from '../../data/users';
 import { runAction } from '../../utils/runAction';
 import { provinceName } from '../../utils/provinces';
@@ -143,7 +143,7 @@ export default function UserDetailPage() {
                 ? <Badge tone="red" icon={Ban}>{user.bannedUntil ? `Banido até ${formatDate(user.bannedUntil)}` : 'Banido'}</Badge>
                 : <Badge tone="green">Activo</Badge>}
               {expired && <Badge tone="amber" icon={AlertTriangle}>Prazo do banimento terminou</Badge>}
-              {user.riskFlags?.sharedPushToken && <Badge tone="amber" icon={Smartphone}>Aparelho partilhado</Badge>}
+              {isFlagged(user) && <Badge tone="amber" icon={Smartphone}>Telemóvel partilhado</Badge>}
               {warnings.length > 0 && <Badge tone="amber" icon={MessageSquareWarning}>{warnings.length} aviso(s)</Badge>}
             </div>
             <div className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 mt-4 text-sm text-gray-400">
@@ -183,11 +183,11 @@ export default function UserDetailPage() {
           </div>
         )}
 
-        {user.riskFlags?.sharedPushToken && Array.isArray(user.riskFlags.sharedWithUids) && (
+        {sharedAccountUids({ ...user, uid }).length > 0 && (
           <div className="mt-4 p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-sm">
             <p className="text-amber-400 font-medium">Mesmo aparelho que:</p>
             <div className="flex flex-wrap gap-2 mt-2">
-              {user.riskFlags.sharedWithUids.map((other) => (
+              {sharedAccountUids({ ...user, uid }).map((other) => (
                 <Link key={other} to={`/ul/${other}`} className="text-xs px-2 py-1 rounded-lg bg-amber-500/10 text-amber-300 hover:bg-amber-500/20">
                   {users[other]?.username ? `@${users[other].username}` : other}
                 </Link>

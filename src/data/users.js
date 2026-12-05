@@ -11,6 +11,19 @@ export const INACTIVE_DAYS = 30;
 export const isBanExpired = (user, now = Date.now()) =>
   !!user?.banned && !!user.bannedUntil && user.bannedUntil <= now;
 
+// Risco de contas repetidas: o mesmo aparelho para notificações (push token)
+// ou o mesmo telemóvel (ID do aparelho, registado ao votar ou participar).
+export const isFlagged = (user) => !!(user?.riskFlags?.sharedPushToken || user?.riskFlags?.sharedDevice);
+
+export function sharedAccountUids(user) {
+  const flags = user?.riskFlags || {};
+  const list = [
+    ...(flags.sharedPushToken && Array.isArray(flags.sharedWithUids) ? flags.sharedWithUids : []),
+    ...(flags.sharedDevice && Array.isArray(flags.sharedDeviceUids) ? flags.sharedDeviceUids : []),
+  ];
+  return [...new Set(list.filter((x) => typeof x === 'string' && x && x !== user?.uid))];
+}
+
 export function countExpiredBans(users = {}, now = Date.now()) {
   return Object.values(users).filter((u) => isBanExpired(u, now)).length;
 }
@@ -155,7 +168,7 @@ export function filterUsers(
       || (status === 'banned' && u.banned)
       || (status === 'active' && !u.banned)
       || (status === 'expired' && isBanExpired(u, now))
-      || (status === 'flagged' && u.riskFlags?.sharedPushToken);
+      || (status === 'flagged' && isFlagged(u));
     const matchesActivity = activity === 'all'
       || (activity === 'noEntries' && row.entriesCount === 0)
       || (activity === 'inactive' && now - row.lastActiveAt > INACTIVE_DAYS * DAY_MS)

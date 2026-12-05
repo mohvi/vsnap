@@ -6,6 +6,7 @@
 //   POST /api/challenge-action?action=vote    { challengeId, entryId, remove }
 const { firebaseAdmin, adminHealth } = require('./_lib/admin');
 const { gateChallengeAction } = require('./_lib/events');
+const security = require('./_lib/security');
 
 const BACKEND_URL = (process.env.VOTASNAP_BACKEND_URL || 'https://us-central1-votasnap.cloudfunctions.net/votasnapApi').replace(/\/$/, '');
 const SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
@@ -41,12 +42,44 @@ module.exports = async (req, res) => {
 
   let uid;
   let db;
+  let admin;
   try {
-    const admin = firebaseAdmin();
+    admin = firebaseAdmin();
     db = admin.db;
     uid = (await admin.auth.verifyIdToken(header.slice(7))).uid;
   } catch {
     return json(res, 401, { success: false, error: 'Sessão expirada. Volta a fazer login.' });
+  }
+
+  // App Check: só a app verdadeira consegue um token válido.
+  const appCheck = await security.checkAppCheck(
+    req.headers['x-firebase-appcheck'],
+    (token) => admin.appCheck.verifyToken(token),
+  );
+  if (appCheck.reason === 'missing' || appCheck.reason === 'invalid') {
+    console.warn(`[challenge-action] App Check ${appCheck.reason} (${security.appCheckMode()}) uid=${uid} action=${action}`);
+  }
+  if (!appCheck.ok) {
+    return json(res, 403, { success: false, error: 'Actualiza a VotaSnap pela Play Store para continuar.' });
+  }
+
+  // Um telemóvel, uma conta por desafio. Tirar o voto não é limitado.
+  const device = security.deviceKey(req.headers['x-device-id']);
+  const removing = action === 'vote' && body.remove === true;
+  const deviceRef = device ? db.ref(`deviceActions/${body.challengeId}/${action}/${device}`) : null;
+  if (device) {
+    try {
+      await security.recordDevice(db, device, uid);
+      if (deviceRef && !removing && security.deviceLimitOn()) {
+        const previous = (await deviceRef.get()).val();
+        if (security.deviceConflict(previous, uid)) {
+          return json(res, 403, { success: false, error: security.DEVICE_MESSAGES[action] });
+        }
+      }
+    } catch (err) {
+      // Uma falha aqui não deve impedir quem está de boa fé.
+      console.error('[challenge-action] registo do telemóvel falhou', err);
+    }
   }
 
   try {
@@ -70,10 +103,24 @@ module.exports = async (req, res) => {
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(50000),
     });
+    const text = await upstream.text();
+    // Depois de o backend aceitar, guarda que conta usou este telemóvel.
+    if (deviceRef && upstream.ok) {
+      try {
+        if (removing) {
+          const current = (await deviceRef.get()).val();
+          if (current?.uid === uid) await deviceRef.remove();
+        } else {
+          await deviceRef.set({ uid, at: Date.now() });
+        }
+      } catch (err) {
+        console.error('[challenge-action] registo da acção falhou', err);
+      }
+    }
     res.statusCode = upstream.status;
     res.setHeader('Content-Type', upstream.headers.get('content-type') || 'application/json');
     res.setHeader('Cache-Control', 'no-store');
-    return res.end(await upstream.text());
+    return res.end(text);
   } catch (err) {
     console.error('[challenge-action] backend falhou', err);
     return json(res, 502, {

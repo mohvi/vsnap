@@ -16,7 +16,8 @@ function firebaseAdmin() {
     if (!raw) throw new Error('FIREBASE_SERVICE_ACCOUNT não está configurada na Vercel.');
     initializeApp({ credential: cert(JSON.parse(raw)), databaseURL: DB_URL });
   }
-  cached = { auth: getAuth(), db: getDatabase() };
+  const { getAppCheck } = require('firebase-admin/app-check');
+  cached = { auth: getAuth(), db: getDatabase(), appCheck: getAppCheck() };
   return cached;
 }
 
