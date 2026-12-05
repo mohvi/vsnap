@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   PlusCircle, Users, Clock, Eye, Activity, Bell, AlertCircle, Shield, Award, Zap, Crown, ChevronRight,
-  Building2, Wallet, UserCheck, MapPin, Trophy, Ban, TrendingUp, TrendingDown,
+  Building2, Wallet, UserCheck, MapPin, Trophy, Ban, TrendingUp, TrendingDown, Printer,
 } from 'lucide-react';
 import { useAdminData } from '../data/AdminDataProvider';
 import { PERIODS, computeGrowth } from '../data/growth';
@@ -157,6 +157,13 @@ export default function Dashboard() {
         actions={(
           <>
             <PeriodPicker value={period} onChange={setPeriod} />
+            <Link
+              to={`/relatorio-geral?periodo=${period}`}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white/5 hover:bg-white/10 rounded-xl text-gray-200 font-medium text-sm"
+            >
+              <Printer className="w-4 h-4" />
+              Relatório geral
+            </Link>
             <Link
               to="/cc"
               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-brand-600 to-accent-600 rounded-xl text-white font-medium text-sm shadow-lg shadow-brand-600/25"

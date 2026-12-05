@@ -31,6 +31,7 @@ const NotificationsPage = lazy(() => import('./components/NotificationsPage'));
 const AdminBareShell = lazy(() => import('./auth/AdminRoot').then((m) => ({ default: m.AdminBareShell })));
 const HomePage = lazy(() => import('./public/HomePage'));
 const NotFoundPage = lazy(() => import('./public/NotFoundPage'));
+const GeneralReportPage = lazy(() => import('./components/GeneralReportPage'));
 const BrandReportPage = lazy(() => import('./components/BrandReportPage'));
 const PrizeDeliveriesPage = lazy(() => import('./components/PrizeDeliveriesPage'));
 
@@ -73,6 +74,7 @@ export default function App() {
             {/* Relatórios em folhas A4, sem o menu do painel */}
             <Route element={<AdminBareShell />}>
               <Route path="/relatorio/:challengeId" element={<BrandReportPage />} />
+              <Route path="/relatorio-geral" element={<GeneralReportPage />} />
             </Route>
           </Route>
 
