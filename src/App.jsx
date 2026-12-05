@@ -23,6 +23,7 @@ const SharePage = lazy(() => import('./public/SharePage'));
 const InvitePage = lazy(() => import('./public/InvitePage'));
 const SponsorsPage = lazy(() => import('./components/SponsorsPage'));
 const SponsorReport = lazy(() => import('./components/SponsorReport'));
+const AuthAccountsPage = lazy(() => import('./components/AuthAccountsPage'));
 const UserDetailPage = lazy(() => import('./components/users/UserDetailPage'));
 const AuditLog = lazy(() => import('./components/AuditLog'));
 const InviteCampaignsPage = lazy(() => import('./components/InviteCampaignsPage'));
@@ -59,6 +60,7 @@ export default function App() {
               <Route path="/marcas/:sponsorId" element={<SponsorReport />} />
               <Route path="/ul" element={<UsersList />} />
               <Route path="/ul/:uid" element={<UserDetailPage />} />
+              <Route path="/contas" element={<AuthAccountsPage />} />
               <Route path="/auditoria" element={<AuditLog />} />
               <Route path="/convites" element={<InviteCampaignsPage />} />
               <Route path="/notificacoes" element={<NotificationsPage />} />

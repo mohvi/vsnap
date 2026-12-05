@@ -6,6 +6,7 @@ Disallow: /cc
 Disallow: /cl
 Disallow: /marcas
 Disallow: /ul
+Disallow: /contas
 Disallow: /auditoria
 Disallow: /convites
 Disallow: /notificacoes

@@ -494,6 +494,41 @@ function autoNotify(msg, auditTarget, audience) {
   });
 }
 
+// ── Contas de acesso (Firebase Auth) ──
+// Só o servidor pode ler e mexer no Auth: passa pela função /api/admin-auth.
+
+async function adminAuthRequest(query = '', body = null) {
+  const user = auth.currentUser;
+  if (!user) throw new Error('Sessão expirada.');
+  const token = await user.getIdToken();
+  const response = await fetch(`/api/admin-auth${query}`, {
+    method: body ? 'POST' : 'GET',
+    headers: { Authorization: `Bearer ${token}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || 'Não foi possível falar com o Firebase Auth.');
+  return result;
+}
+
+export const fetchAuthAccounts = () => adminAuthRequest();
+
+export async function fetchAuthAccount(uid) {
+  return (await adminAuthRequest(`?uid=${encodeURIComponent(uid)}`)).account;
+}
+
+const accountLabel = (a) => a?.email || a?.phone || a?.uid;
+
+export async function revokeAuthSessions(account) {
+  await adminAuthRequest('?action=revoke', { uid: account.uid });
+  await logAudit('auth.revoke', { type: 'user', id: account.uid }, { account: accountLabel(account) });
+}
+
+export async function deleteAuthAccount(account) {
+  await adminAuthRequest('?action=delete', { uid: account.uid });
+  await logAudit('auth.delete', { type: 'user', id: account.uid }, { account: accountLabel(account) });
+}
+
 // ── Dados da empresa (relatórios) ──
 
 export async function saveCompanySettings(fields) {

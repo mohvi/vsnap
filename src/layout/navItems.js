@@ -1,5 +1,5 @@
 import {
-  PlusCircle, ListChecks, Users, Flag, Trophy, LayoutDashboard, FlaskConical, Building2, ScrollText, UserPlus, Bell, Gift,
+  PlusCircle, ListChecks, Users, Flag, Trophy, LayoutDashboard, FlaskConical, Building2, ScrollText, UserPlus, Bell, Gift, KeyRound,
 } from 'lucide-react';
 import { ENABLE_MOCK } from '../config';
 
@@ -28,6 +28,7 @@ export const NAV_GROUPS = [
     label: 'Comunidade',
     items: [
       { path: '/ul', label: 'Utilizadores', icon: Users, badge: 'expiredBansCount', alert: true },
+      { path: '/contas', label: 'Contas de acesso', icon: KeyRound },
       { path: '/notificacoes', label: 'Notificações', icon: Bell },
       { path: '/auditoria', label: 'Registo de acções', icon: ScrollText },
     ],

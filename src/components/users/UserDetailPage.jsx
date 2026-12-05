@@ -24,6 +24,7 @@ import EmptyState from '../ui/EmptyState';
 import Tabs from '../ui/Tabs';
 import { inputClass } from '../ui/fields';
 import { BanModal, SnapsModal, WarnModal } from './UserActionModals';
+import AuthAccountCard from './AuthAccountCard';
 
 const TIMELINE_ICONS = {
   signup: [UserPlus, 'text-blue-400'],
@@ -196,6 +197,8 @@ export default function UserDetailPage() {
           </div>
         )}
       </div>
+
+      {!user.isFake && <AuthAccountCard uid={uid} />}
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <MiniStat icon={Coins} color="text-yellow-400" label="Snaps" value={user.snaps || 0} />

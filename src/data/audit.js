@@ -6,6 +6,8 @@ export const AUDIT_ACTIONS = {
   'user.snaps': { label: 'Acertou Snaps de', group: 'Utilizadores' },
   'user.note': { label: 'Adicionou nota a', group: 'Utilizadores' },
   'user.note_delete': { label: 'Apagou nota de', group: 'Utilizadores' },
+  'auth.revoke': { label: 'Terminou as sessões de', group: 'Contas de acesso' },
+  'auth.delete': { label: 'Apagou a conta de acesso', group: 'Contas de acesso' },
   'challenge.create': { label: 'Criou o desafio', group: 'Desafios' },
   'challenge.end': { label: 'Encerrou o desafio', group: 'Desafios' },
   'challenge.reactivate': { label: 'Reactivou o desafio', group: 'Desafios' },
@@ -59,6 +61,7 @@ export function auditTargetLink(target, { challenges = {} } = {}) {
 export function auditDetails(entry) {
   const d = entry.details || {};
   const parts = [];
+  if (d.account) parts.push(d.account);
   if (d.amount != null) parts.push(`${d.amount > 0 ? '+' : ''}${d.amount} Snaps`);
   if (d.reason) parts.push(d.reason);
   if (entry.action === 'push.send') parts.push(`"${d.title || ''}" · ${d.sent ?? 0} entregue(s)${d.failed ? `, ${d.failed} falhada(s)` : ''}`);

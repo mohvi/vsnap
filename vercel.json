@@ -29,6 +29,9 @@
   "functions": {
     "api/challenge-action.js": {
       "maxDuration": 60
+    },
+    "api/admin-auth.js": {
+      "maxDuration": 60
     }
   }
 }
