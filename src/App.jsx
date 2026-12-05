@@ -3,7 +3,6 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import ErrorBoundary from './components/ui/ErrorBoundary';
 import { Toaster } from 'sonner';
 import { PageLoader } from './components/ui/Spinner';
-import { ENABLE_MOCK } from './config';
 
 // Tudo é carregado sob demanda: quem abre /policy ou um deep link não
 // descarrega o painel nem o SDK do Firebase.
@@ -16,7 +15,6 @@ const ChallengesList = lazy(() => import('./components/ChallengesList'));
 const UsersList = lazy(() => import('./components/UsersList'));
 const ModerationPanel = lazy(() => import('./components/ModerationPanel'));
 const WinnersConfirmation = lazy(() => import('./components/WinnersConfirmation'));
-const MockDataPanel = lazy(() => import('./components/MockDataPanel'));
 const PrivacyPolicy = lazy(() => import('./public/PrivacyPolicy'));
 const AccountDeletion = lazy(() => import('./public/AccountDeletion'));
 const SharePage = lazy(() => import('./public/SharePage'));
@@ -68,7 +66,6 @@ export default function App() {
               <Route path="/wc" element={<WinnersConfirmation />} />
               <Route path="/premios" element={<PrizeDeliveriesPage />} />
               <Route path="/mc" element={<ModerationPanel />} />
-              {ENABLE_MOCK && <Route path="/mock" element={<MockDataPanel />} />}
             </Route>
 
             {/* Relatórios em folhas A4, sem o menu do painel */}

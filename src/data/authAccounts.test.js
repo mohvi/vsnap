@@ -14,7 +14,6 @@ const users = {
   g2: { username: 'ana' },
   p1: { username: 'rui' },
   semConta: { username: 'perdido' },
-  fake: { username: 'mock', isFake: true },
 };
 
 describe('classifyAccounts', () => {
@@ -25,7 +24,7 @@ describe('classifyAccounts', () => {
     expect(rows.find((a) => a.uid === 'g1').hasProfile).toBe(false);
   });
 
-  it('conta as contas Google antigas e os perfis sem conta (sem fakes)', () => {
+  it('conta as contas Google antigas e os perfis sem conta', () => {
     expect(counts).toEqual({ total: 5, google: 3, googleNoProfile: 2, noProfile: 3, disabled: 1, orphanProfiles: 1 });
     expect(orphanProfiles.map((u) => u.uid)).toEqual(['semConta']);
   });

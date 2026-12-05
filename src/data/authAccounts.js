@@ -39,7 +39,7 @@ export function classifyAccounts(accounts = [], users = {}) {
     return { ...a, profile, hasProfile: !!profile };
   });
   const orphanProfiles = Object.entries(users)
-    .filter(([uid, u]) => !authUids.has(uid) && !u?.isFake)
+    .filter(([uid]) => !authUids.has(uid))
     .map(([uid, u]) => ({ uid, ...u }));
   return {
     rows,

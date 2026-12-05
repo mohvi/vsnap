@@ -1,7 +1,6 @@
 import {
-  PlusCircle, ListChecks, Users, Flag, Trophy, LayoutDashboard, FlaskConical, Building2, ScrollText, UserPlus, Bell, Gift, KeyRound,
+  PlusCircle, ListChecks, Users, Flag, Trophy, LayoutDashboard, Building2, ScrollText, UserPlus, Bell, Gift, KeyRound,
 } from 'lucide-react';
-import { ENABLE_MOCK } from '../config';
 
 // `badge` indica que métrica do dashboard mostrar ao lado do item.
 export const NAV_GROUPS = [
@@ -33,7 +32,6 @@ export const NAV_GROUPS = [
       { path: '/auditoria', label: 'Registo de acções', icon: ScrollText },
     ],
   },
-  ...(ENABLE_MOCK ? [{ label: 'Desenvolvimento', items: [{ path: '/mock', label: 'Mock Data', icon: FlaskConical }] }] : []),
 ];
 
 export const NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);

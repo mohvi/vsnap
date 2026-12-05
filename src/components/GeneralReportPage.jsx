@@ -225,7 +225,7 @@ export default function GeneralReportPage() {
           <p className="font-semibold text-gray-800">{company.legalName || company.name || 'VotaSnap'}</p>
           <p>{[company.nuit && `NUIT ${company.nuit}`, company.address].filter(Boolean).join(' · ')}</p>
           <p>{[company.email, company.phone, company.website].filter(Boolean).join(' · ')}</p>
-          <p className="mt-2">Contas de teste (mock) não entram nas contagens. Valores “hoje” referem-se à data de emissão.</p>
+          <p className="mt-2">Valores “hoje” referem-se à data de emissão.</p>
         </div>
       </Sheet>
     </div>

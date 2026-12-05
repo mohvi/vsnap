@@ -11,7 +11,6 @@ usadas pela app e pela Play Store:
 | `/entry/:challengeId/:entryId`, `/challenge/:challengeId` | ✅ | Abre a app por deep link (`votasnap://`) |
 | `/login` | ✅ | Login do painel |
 | `/dashboard`, `/cc`, `/cl`, `/wc`, `/mc`, `/ul` | 🔒 admin | Painel |
-| `/mock` | 🔒 admin, só em dev | Gera dados fake (ver abaixo) |
 
 ## Requisitos
 
@@ -80,7 +79,7 @@ src/
   layout/      AdminLayout (sidebar desktop + drawer mobile)
   components/  Páginas + ui/ (Modal, ConfirmDialog, Avatar, ...)
   utils/       format, media, runAction (toasts de erro), provinces
-  config/      Flags e constantes (Snaps, Mock)
+  config/      Constantes (Snaps, links)
 ```
 
 - **Uma subscrição por nó** (`users`, `challenges`, `entries`, `votes`,
@@ -99,12 +98,6 @@ src/
 têm de coincidir com as Cloud Functions. Ao reverter um desafio é gravado
 `revertCount`/`revertedAt` — a Cloud Function que processa o fim do desafio deve
 usá-los para não voltar a pagar a participação.
-
-## Mock Data
-
-`/mock` cria utilizadores (`isFake: true`) e entradas **na base de dados real**.
-Só aparece em `npm run dev`, ou em produção com `REACT_APP_ENABLE_MOCK=true`
-(não recomendado). Os utilizadores fake podem ser filtrados em Utilizadores → "Fake".
 
 ## Deploy (Vercel)
 

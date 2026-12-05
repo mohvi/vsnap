@@ -8,7 +8,6 @@ const users = {
   ana: { name: 'Ana', createdAt: NOW - 3 * DAY },
   rui: { name: 'Rui', createdAt: NOW - 20 * DAY, banned: true },
   eva: { name: 'Eva', createdAt: NOW - 200 * DAY },
-  bot: { name: 'Bot', createdAt: NOW - DAY, isFake: true },
 };
 const demographics = {
   ana: { birthDate: '2006-01-10', interests: { moda: true, musica: true } }, // 20 anos
@@ -24,23 +23,23 @@ describe('filtros por idade, interesse e registo', () => {
   it('filtra por faixa etária e por quem não indicou idade', () => {
     expect(filter({ age: '18–24' })).toEqual(['ana']);
     expect(filter({ age: '35–44' })).toEqual(['rui']);
-    expect(filter({ age: 'unknown' })).toEqual(['eva', 'bot']);
+    expect(filter({ age: 'unknown' })).toEqual(['eva']);
   });
 
   it('filtra por interesse (só os marcados a true)', () => {
     expect(filter({ interest: 'moda' })).toEqual(['ana']);
-    expect(filter({ interest: 'none' })).toEqual(['eva', 'bot']);
+    expect(filter({ interest: 'none' })).toEqual(['eva']);
   });
 
   it('filtra pela data de registo', () => {
-    expect(filter({ signup: '7d' })).toEqual(['ana', 'bot']);
-    expect(filter({ signup: '30d' })).toEqual(['ana', 'rui', 'bot']);
+    expect(filter({ signup: '7d' })).toEqual(['ana']);
+    expect(filter({ signup: '30d' })).toEqual(['ana', 'rui']);
     expect(filter({ signup: 'older' })).toEqual(['eva']);
   });
 });
 
 describe('resumo e CSV', () => {
-  it('resume sem contar contas fake', () => {
+  it('resume a lista', () => {
     expect(summarizeUsers(list, index, demographics, NOW)).toEqual({
       total: 3, new7: 1, new30: 2, active7: 2, banned: 1, withAge: 2,
     });

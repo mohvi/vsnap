@@ -10,7 +10,6 @@ const data = {
   users: {
     u1: { createdAt: now - 86400000, province: 'MPM' },
     u2: { createdAt: now - 400 * 86400000 },
-    fake: { createdAt: now, isFake: true },
   },
   challenges: { c1: { title: 'Melhor sorriso', createdAt: now - 2 * 86400000, status: 'active' } },
   entries: { c1: { e1: { userId: 'u1', createdAt: now - 86400000 } } },

@@ -44,12 +44,12 @@ export function buildGeneralReport({
   prizeDeliveries = {}, snapsHistory = {}, userDemographics = {},
 }, { start, end }, now = Date.now()) {
   const inPeriod = (ts) => !!ts && ts >= start && ts <= end;
-  const realUsers = Object.entries(users).filter(([, u]) => !u?.isFake);
+  const userList = Object.entries(users);
   const index = buildUserIndex({ users, entries, votes, reports });
 
   // ── Utilizadores ──
-  const existing = realUsers.filter(([, u]) => !u.createdAt || u.createdAt <= end);
-  const newUsers = realUsers.filter(([, u]) => inPeriod(u.createdAt));
+  const existing = userList.filter(([, u]) => !u.createdAt || u.createdAt <= end);
+  const newUsers = userList.filter(([, u]) => inPeriod(u.createdAt));
   const activeUids = existing.filter(([uid]) => inPeriod(index[uid]?.lastActiveAt)).map(([uid]) => uid);
 
   const provinces = {};
@@ -123,8 +123,8 @@ export function buildGeneralReport({
 
   // ── Moderação ──
   const reportList = Object.values(reports);
-  const bans = realUsers.filter(([, u]) => inPeriod(u.bannedAt)).length;
-  const warnings = realUsers.reduce((n, [, u]) => n + Object.values(u.warnings || {}).filter((w) => inPeriod(w?.createdAt)).length, 0);
+  const bans = userList.filter(([, u]) => inPeriod(u.bannedAt)).length;
+  const warnings = userList.reduce((n, [, u]) => n + Object.values(u.warnings || {}).filter((w) => inPeriod(w?.createdAt)).length, 0);
 
   // ── Snaps (moeda interna) ──
   let snapsGiven = 0;

@@ -13,7 +13,6 @@ Disallow: /notificacoes
 Disallow: /wc
 Disallow: /premios
 Disallow: /mc
-Disallow: /mock
 Disallow: /relatorio
 
 Sitemap: https://votasnap.com/sitemap.xml

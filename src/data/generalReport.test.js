@@ -10,7 +10,6 @@ const data = {
     ana: { province: 'MPM', createdAt: NOW - 2 * DAY, banned: false },
     rui: { province: 'MPM', createdAt: NOW - 100 * DAY, bannedAt: NOW - DAY, banned: true, warnings: { w: { createdAt: NOW - DAY } } },
     eva: { province: 'NMP', createdAt: NOW - 50 * DAY },
-    mock: { createdAt: NOW - DAY, isFake: true },
     futuro: { createdAt: NOW + DAY },
   },
   challenges: {

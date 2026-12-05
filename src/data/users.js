@@ -63,7 +63,6 @@ export const STATUS_FILTERS = {
   banned: 'Banidos',
   expired: 'Banimento expirado',
   flagged: 'Sinalizados (risco)',
-  fake: 'Fake (mock)',
 };
 
 export const ACTIVITY_FILTERS = {
@@ -115,17 +114,16 @@ function matchesSignup(createdAt, signup, now) {
   return age <= parseInt(signup, 10) * DAY_MS;
 }
 
-// Números do topo da lista. Contas fake (mock) ficam de fora.
+// Números do topo da lista.
 export function summarizeUsers(list, index, demographics = {}, now = Date.now()) {
-  const real = list.filter((u) => !u.isFake);
   const within = (ts, days) => !!ts && now - ts <= days * DAY_MS;
   return {
-    total: real.length,
-    new7: real.filter((u) => within(u.createdAt, 7)).length,
-    new30: real.filter((u) => within(u.createdAt, 30)).length,
-    active7: real.filter((u) => within(indexRow(index, u.uid).lastActiveAt, 7)).length,
-    banned: real.filter((u) => u.banned).length,
-    withAge: real.filter((u) => userAge(demographics, u.uid, now) !== null).length,
+    total: list.length,
+    new7: list.filter((u) => within(u.createdAt, 7)).length,
+    new30: list.filter((u) => within(u.createdAt, 30)).length,
+    active7: list.filter((u) => within(indexRow(index, u.uid).lastActiveAt, 7)).length,
+    banned: list.filter((u) => u.banned).length,
+    withAge: list.filter((u) => userAge(demographics, u.uid, now) !== null).length,
   };
 }
 
@@ -157,8 +155,7 @@ export function filterUsers(
       || (status === 'banned' && u.banned)
       || (status === 'active' && !u.banned)
       || (status === 'expired' && isBanExpired(u, now))
-      || (status === 'flagged' && u.riskFlags?.sharedPushToken)
-      || (status === 'fake' && u.isFake);
+      || (status === 'flagged' && u.riskFlags?.sharedPushToken);
     const matchesActivity = activity === 'all'
       || (activity === 'noEntries' && row.entriesCount === 0)
       || (activity === 'inactive' && now - row.lastActiveAt > INACTIVE_DAYS * DAY_MS)

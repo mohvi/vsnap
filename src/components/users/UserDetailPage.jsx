@@ -145,7 +145,6 @@ export default function UserDetailPage() {
               {expired && <Badge tone="amber" icon={AlertTriangle}>Prazo do banimento terminou</Badge>}
               {user.riskFlags?.sharedPushToken && <Badge tone="amber" icon={Smartphone}>Aparelho partilhado</Badge>}
               {warnings.length > 0 && <Badge tone="amber" icon={MessageSquareWarning}>{warnings.length} aviso(s)</Badge>}
-              {user.isFake && <Badge tone="gray">Mock</Badge>}
             </div>
             <div className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 mt-4 text-sm text-gray-400">
               <span className="flex items-center gap-2"><Phone className="w-3.5 h-3.5" />{user.phone || 'Sem telefone'}</span>
@@ -198,7 +197,7 @@ export default function UserDetailPage() {
         )}
       </div>
 
-      {!user.isFake && <AuthAccountCard uid={uid} />}
+      <AuthAccountCard uid={uid} />
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <MiniStat icon={Coins} color="text-yellow-400" label="Snaps" value={user.snaps || 0} />
