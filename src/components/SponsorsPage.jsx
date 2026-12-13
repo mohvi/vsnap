@@ -10,6 +10,7 @@ import { newSponsorId, saveCompanySettings, saveSponsor, setSponsorActive } from
 import {
   SPONSOR_FILTERS, SPONSOR_SORTS, buildSponsorRows, buildSponsorsCsv, contactLinks, filterSponsors, sortSponsors, sponsorTotals,
 } from '../data/sponsors';
+import { ABOUT_MAX, PROMOS_MAX, brandPageFields, promosToForm } from '../data/brandPage';
 import { runAction } from '../utils/runAction';
 import { downloadCsv } from '../utils/csv';
 import { formatNumber } from '../utils/format';
@@ -252,6 +253,10 @@ function SponsorModal({ sponsor, contact, challenges, onClose }) {
   const [form, setForm] = useState({
     name: sponsor.name || '',
     website: sponsor.website || '',
+    about: sponsor.about || '',
+    instagram: sponsor.instagram || '',
+    facebook: sponsor.facebook || '',
+    whatsapp: sponsor.whatsapp || '',
     contactName: contact?.contactName || '',
     contactPhone: contact?.contactPhone || '',
     contactEmail: contact?.contactEmail || '',
@@ -261,6 +266,7 @@ function SponsorModal({ sponsor, contact, challenges, onClose }) {
     address: contact?.address || '',
     sector: contact?.sector || '',
   });
+  const [promos, setPromos] = useState(() => promosToForm(sponsor.promos));
   const [logoUrl, setLogoUrl] = useState(sponsor.logoUrl || '');
   const [logoFile, setLogoFile] = useState(null);
   const [logoPreview, setLogoPreview] = useState(null);
@@ -294,6 +300,8 @@ function SponsorModal({ sponsor, contact, challenges, onClose }) {
     if (website && !/^https?:\/\//i.test(website)) return setError('O site tem de começar por http:// ou https://');
     if (form.contactEmail.trim() && !/^\S+@\S+\.\S+$/.test(form.contactEmail.trim())) return setError('Email inválido.');
     if (form.nuit.trim() && !/^\d{9}$/.test(form.nuit.trim())) return setError('O NUIT tem 9 dígitos.');
+    const page = brandPageFields(form, promos);
+    if (page.error) return setError(page.error);
     setError('');
     setSaving(true);
     const sponsorId = sponsor.id || newSponsorId();
@@ -311,6 +319,7 @@ function SponsorModal({ sponsor, contact, challenges, onClose }) {
           name: form.name.trim(),
           logoUrl: finalLogo || null,
           website: website || null,
+          ...page.fields,
           ...(isNew ? { active: true, createdAt: Date.now() } : {}),
         },
         {
@@ -380,6 +389,75 @@ function SponsorModal({ sponsor, contact, challenges, onClose }) {
           <span className="text-sm text-gray-400 block mb-1">Site ou página (opcional)</span>
           <input className={inputClass} value={form.website} onChange={set('website')} placeholder="https://..." />
         </label>
+
+        <p className="text-xs text-gray-400 uppercase tracking-wide pt-2">Página da marca na app</p>
+        <label className="block">
+          <span className="text-sm text-gray-400 block mb-1">Sobre a marca (opcional)</span>
+          <textarea
+            className={`${inputClass} min-h-[70px]`}
+            value={form.about}
+            onChange={set('about')}
+            maxLength={ABOUT_MAX}
+            placeholder="Uma ou duas frases: o que fazem, onde estão."
+          />
+          <span className="text-xs text-gray-500">{form.about.length}/{ABOUT_MAX}</span>
+        </label>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label className="block">
+            <span className="text-sm text-gray-400 block mb-1">Instagram</span>
+            <input className={inputClass} value={form.instagram} onChange={set('instagram')} placeholder="@marca" />
+          </label>
+          <label className="block">
+            <span className="text-sm text-gray-400 block mb-1">Facebook</span>
+            <input className={inputClass} value={form.facebook} onChange={set('facebook')} placeholder="https://facebook.com/..." />
+          </label>
+          <label className="block">
+            <span className="text-sm text-gray-400 block mb-1">WhatsApp público</span>
+            <input className={inputClass} value={form.whatsapp} onChange={set('whatsapp')} inputMode="tel" placeholder="84 000 0000" />
+          </label>
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-sm text-gray-400">Promoções (até {PROMOS_MAX})</span>
+            {promos.length < PROMOS_MAX && (
+              <button
+                type="button"
+                onClick={() => setPromos(p => [...p, { title: '', text: '', link: '', until: '' }])}
+                className="inline-flex items-center gap-1 text-sm text-brand-400 hover:text-brand-300"
+              >
+                <Plus className="w-4 h-4" /> Adicionar
+              </button>
+            )}
+          </div>
+          {!promos.length && <p className="text-xs text-gray-500">Sem promoções. Aparecem na página da marca, na app.</p>}
+          {promos.map((promo, i) => {
+            const setPromo = (field) => (e) => setPromos(list => list.map((p, j) => (j === i ? { ...p, [field]: e.target.value } : p)));
+            return (
+              <div key={i} className="rounded-xl border border-white/5 p-3 space-y-2">
+                <div className="flex gap-2">
+                  <input className={inputClass} value={promo.title} onChange={setPromo('title')} maxLength={60} placeholder="Título (ex: 2 por 1 às sextas)" />
+                  <button
+                    type="button"
+                    onClick={() => setPromos(list => list.filter((_, j) => j !== i))}
+                    aria-label="Remover promoção"
+                    className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+                <textarea className={`${inputClass} min-h-[56px]`} value={promo.text} onChange={setPromo('text')} maxLength={200} placeholder="Detalhes (opcional)" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input className={inputClass} value={promo.link} onChange={setPromo('link')} placeholder="Link (opcional) https://..." />
+                  <label className="block">
+                    <span className="text-xs text-gray-500 block mb-1">Válida até (opcional)</span>
+                    <input className={inputClass} type="date" value={promo.until} onChange={setPromo('until')} />
+                  </label>
+                </div>
+              </div>
+            );
+          })}
+        </div>
 
         <p className="text-xs text-gray-400 uppercase tracking-wide pt-2">Dados fiscais (aparecem no relatório PDF)</p>
         <label className="block">
