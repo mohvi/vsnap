@@ -10,6 +10,8 @@ function readShareMeta() {
   const get = (p) => document.querySelector(`meta[property="og:${p}"]`)?.getAttribute('content') || '';
   const image = get('image');
   return {
+    // open | ended | winner (ver api/share.js)
+    status: document.querySelector('meta[name="votasnap:status"]')?.getAttribute('content') || 'open',
     title: get('title'),
     description: get('description'),
     // A imagem genérica do site não acrescenta nada aqui.
@@ -40,12 +42,14 @@ export default function SharePage() {
             src={meta.image}
             alt=""
             onError={() => setImageFailed(true)}
-            className="w-full aspect-square object-cover rounded-3xl bg-neutral-100 mb-6"
+            className="w-full aspect-square object-contain rounded-3xl bg-neutral-900 mb-6"
           />
         )}
 
         <p className="text-primary-700 font-bold tracking-wider text-sm">
-          {isEntry ? 'VOTA NESTA FOTO' : 'DESAFIO NO VOTASNAP'}
+          {meta.status === 'winner' ? 'VENCEDOR DO DESAFIO'
+            : meta.status === 'ended' ? (isEntry ? 'RESULTADO FINAL' : 'DESAFIO TERMINADO')
+              : isEntry ? 'VOTA NESTA FOTO' : 'DESAFIO NO VOTASNAP'}
         </p>
         <h1 className="mt-2 text-3xl font-black tracking-tight text-neutral-950 break-words">
           {hasData ? meta.title : (isEntry ? 'Esta foto está no VotaSnap' : 'Este desafio está no VotaSnap')}
@@ -53,7 +57,7 @@ export default function SharePage() {
         <p className="mt-3 text-neutral-700 leading-relaxed">
           {hasData && meta.description
             ? meta.description
-            : 'Abre na app para veres, votares e participares.'}
+            : meta.status === 'open' ? 'Abre na app para veres, votares e participares.' : 'Abre na app para veres o resultado final.'}
         </p>
 
         <div className="mt-8 flex flex-col gap-3">

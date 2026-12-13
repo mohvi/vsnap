@@ -461,11 +461,12 @@ export default function CreateChallengeForm() {
               <label className="flex flex-col items-center justify-center gap-2 bg-ink-800 border border-dashed border-white/15 rounded-xl p-6 cursor-pointer hover:border-brand-500 transition-colors text-center">
                 <Upload className="w-6 h-6 text-gray-400" />
                 <span className="text-sm text-gray-400">Escolher uma imagem (máx. 5MB)</span>
+                <span className="text-xs text-gray-500">Ideal: 1200×675 px (16:9). Na app aparece inteira, sem cortes.</span>
                 <input type="file" accept="image/*" className="sr-only" onChange={handleBannerSelect} />
               </label>
             ) : (
               <div className="relative">
-                <img src={bannerPreview} alt="Pré-visualização do banner" className="w-full h-40 sm:h-48 object-cover rounded-xl border border-white/10" />
+                <img src={bannerPreview} alt="Pré-visualização do banner" className="w-full aspect-video object-contain bg-black rounded-xl border border-white/10" />
                 <button
                   type="button"
                   onClick={removeBanner}

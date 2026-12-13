@@ -23,6 +23,17 @@ async function fetchJson(path, timeoutMs = 2500) {
   }
 }
 
+// Desafios terminados ficam só para ver: o texto passa a falar do resultado.
+function isEnded(challenge, now = Date.now()) {
+  return !!challenge && (challenge.status !== 'active' || !(Number(challenge.endsAt) > now));
+}
+
+function winnerEntryId(challenge) {
+  if (challenge?.status !== 'completed') return null;
+  const first = Array.isArray(challenge.podium) ? challenge.podium.find((p) => p?.place === 1) : null;
+  return first?.entryId || challenge.winnerEntryId || null;
+}
+
 async function metaFor(query) {
   const { type } = query;
 
@@ -31,25 +42,35 @@ async function metaFor(query) {
       fetchJson(`entries/${query.c}/${query.e}.json`),
       fetchJson(`challenges/${query.c}.json`),
     ]);
-    if (!entry) return null;
+    if (!entry || challenge?.status === 'cancelled') return null;
     const profile = entry.userId && SAFE_ID.test(entry.userId) ? await fetchJson(`publicProfiles/${entry.userId}.json`) : null;
     const who = profile?.username ? `@${profile.username}` : 'Esta publicação';
+    const ended = isEnded(challenge);
+    const won = ended && winnerEntryId(challenge) === query.e;
+    let description = `${entry.votes || 0} voto(s). Vota e ajuda a ganhar${challenge?.prize ? `: ${challenge.prize}` : ''}!`;
+    if (won) description = `🏆 Venceu o desafio com ${entry.votes || 0} voto(s)${challenge?.prize ? ` e ganhou: ${challenge.prize}` : ''}.`;
+    else if (ended) description = `O desafio terminou. Resultado final: ${entry.votes || 0} voto(s).`;
     return {
       title: `${who} no desafio "${challenge?.title || 'VotaSnap'}"`,
-      description: `${entry.votes || 0} voto(s). Vota e ajuda a ganhar${challenge?.prize ? `: ${challenge.prize}` : ''}!`,
+      description,
       image: entry.mediaType === 'video' ? (challenge?.coverImage || DEFAULT_IMAGE) : (entry.mediaUrl || DEFAULT_IMAGE),
       url: `${SITE}/entry/${query.c}/${query.e}`,
+      status: won ? 'winner' : ended ? 'ended' : 'open',
     };
   }
 
   if (type === 'challenge' && SAFE_ID.test(query.c)) {
     const challenge = await fetchJson(`challenges/${query.c}.json`);
-    if (!challenge) return null;
+    if (!challenge || challenge.status === 'cancelled') return null;
+    const ended = isEnded(challenge);
+    let description = challenge.prize ? `Participa grátis e concorre a: ${challenge.prize}` : 'Participa grátis, publica a tua foto e vota.';
+    if (ended) description = 'Este desafio terminou. Vê o resultado final e o vencedor na app.';
     return {
       title: `Desafio "${challenge.title}" no VotaSnap`,
-      description: challenge.prize ? `Participa grátis e concorre a: ${challenge.prize}` : 'Participa grátis, publica a tua foto e vota.',
+      description,
       image: challenge.coverImage || DEFAULT_IMAGE,
       url: `${SITE}/challenge/${query.c}`,
+      status: ended ? 'ended' : 'open',
     };
   }
 
@@ -79,9 +100,10 @@ function injectMeta(html, meta) {
     `<meta property="og:url" content="${escapeHtml(meta.url)}" />`,
     '<meta property="og:type" content="website" />',
     '<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="votasnap:status" content="${escapeHtml(meta.status || 'open')}" />`,
   ].join('\n    ');
   return html
-    .replace(/\s*<meta (property="og:[^"]+"|name="twitter:[^"]+"|name="description")[^>]*>/g, '')
+    .replace(/\s*<meta (property="og:[^"]+"|name="twitter:[^"]+"|name="description"|name="votasnap:[^"]+")[^>]*>/g, '')
     .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(meta.title)}</title>`)
     .replace('</head>', `    ${tags}\n  </head>`);
 }
