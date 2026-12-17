@@ -42,10 +42,33 @@ module.exports = {
           800: '#222222',
           700: '#2A2A2A',
         },
+        // Páginas públicas: papel quente e secções escuras com um toque de roxo.
+        paper: { DEFAULT: '#F7F6F2', line: '#ECEAE3' },
+        night: { DEFAULT: '#16141D', soft: '#211E2B', line: '#2E2A3A', mute: '#A9A4B8' },
       },
       fontFamily: {
         // Fonte do sistema (Roboto no Android): nada para descarregar.
         sans: ['system-ui', '-apple-system', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        // Títulos e botões das páginas públicas (só latin, 3 pesos).
+        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+      },
+      keyframes: {
+        marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+        'marquee-reverse': { from: { transform: 'translateX(-50%)' }, to: { transform: 'translateX(0)' } },
+        'pulse-dot': {
+          '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+          '50%': { opacity: '0.35', transform: 'scale(0.75)' },
+        },
+        fill: { from: { width: '0%' }, to: { width: '100%' } },
+        rise: { from: { opacity: '0', transform: 'translateY(18px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+      },
+      animation: {
+        marquee: 'marquee 46s linear infinite',
+        'marquee-reverse': 'marquee-reverse 52s linear infinite',
+        'pulse-dot': 'pulse-dot 1.8s ease-in-out infinite',
+        'spin-slow': 'spin 14s linear infinite',
+        rise: 'rise .7s cubic-bezier(.2,.7,.2,1) both',
+        'fill-step': 'fill 5s linear both',
       },
     },
   },

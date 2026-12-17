@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
     "firebase": "^10.12.5",
     "firebase-admin": "^13.10.0",
     "lucide-react": "^0.485.0",

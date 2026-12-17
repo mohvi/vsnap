@@ -14,7 +14,30 @@ body {
 /* Páginas públicas (PublicLayout): fundo branco também no "overscroll". */
 html.public-page,
 html.public-page body {
-  @apply bg-white text-neutral-900;
+  @apply bg-paper text-night;
+}
+html.public-page {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* Títulos grandes das páginas públicas: apertados, como num cartaz. */
+.display-tight {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+/* Quem pede menos movimento no telemóvel não vê animações. */
+@media (prefers-reduced-motion: reduce) {
+  html.public-page { scroll-behavior: auto; }
+  html.public-page *,
+  html.public-page *::before,
+  html.public-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* Relatórios para as marcas (BrandReportPage): folhas A4 com numeração. */
